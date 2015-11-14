@@ -3,7 +3,7 @@
 
 In general the first rule of creating a game engine is: "don't create a game engine".
 However, in the case of Vu, the why is nicely summarized in
-["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang)
+["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
 Its to late for me to be a successful C++/C# game programmer, but it may not be to late for you.
 Flee now to one of the commercial engines while you still can.
 
