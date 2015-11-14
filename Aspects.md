@@ -22,12 +22,12 @@ There are 3 goroutines that pass ownership of data over channels:
 ## Entity Component System
 
 Internally Vu groups application created instances for easier processing.
-For example, physics bodies are grouped and so they can be easily
+For example, physics bodies are grouped so they can be easily
 processed by the physics simulation each update.
-The Vu entity component system is centered in the following two classes:
-* <tt>pov.go</tt> allows application to create engine instances like models, physics bodies, lights, etc.
+The Vu entity component system is centred in the following two classes:
+* <tt>pov.go</tt> Allows application to create engine instances like models, physics bodies, lights, etc.
          Internally it calls eng which slots the intances into different groups.
-* <tt>eng.go</tt> groups different application instance for easier processing. Currently these are:
+* <tt>eng.go</tt> Groups different application instance for easier processing. Currently these are:
 
 <a name="scenes" />
 ## Scenes
