@@ -37,4 +37,4 @@ Rendered scenes are handled by the following classes:
                   and when to render. Holds the root of the transform hierachy (scene graph).
 * <tt>pov.go</tt> Transform hierarchy nodes created by the Application. The hierarchy can be traversed
                   to position 3D objects in world space.
-* <tt>scene.go>/tt> Scene manager responsible for turning application created instances into render system draw calls.
+* <tt>scene.go></tt> Scene manager responsible for turning application created instances into render system draw calls.
