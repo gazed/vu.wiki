@@ -12,7 +12,7 @@ of what and where to look when dealing with these other design aspects.
 <a name="concurrency" />
 ## Concurrency
 
-Vu concurrency attempts to follow the Go best practice of "share memory by communicating".
+Vu concurrency attempts to follow the Go best practice of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
 There are 3 goroutines that pass ownership of data over channels:
 * machine (<tt>vu.go</tt>) Device facing main thread that handles all (OS/GPU) interaction.
 * engine (<tt>eng.go</tt>) Applicationn facing state updater. All application visible API methods are handled here.
