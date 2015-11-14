@@ -3,7 +3,7 @@
 
 In general the first rule of creating a game engine is: "don't create a game engine".
 However, in the case of Vu, why is explained by the addictive
-simplicity of the go language: nicely commented on in
+simplicity of the Go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
 Flee now to an engine with legacy language support while you still can.
 
