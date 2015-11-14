@@ -1,2 +1,1 @@
-**Galvanized Logic**
-[Site](http://galvanizedlogic.com)
+[**Galvanized Logic**](http://galvanizedlogic.com)
