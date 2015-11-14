@@ -32,5 +32,5 @@ The small applications that have been created with Vu run quite well on 5 year
 old hardware and are have minimal processing impact on more recent machines:
 and this will only get better.
 
-Minimizing optimization specific code to where it best suits an the application
+Minimizing optimization specific code to where it best suits an application
 is part of keeping the Vu code base maintainable.
