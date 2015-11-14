@@ -28,7 +28,7 @@ that a desktop can handle.
 
 Additionally there is a cunning plan to take advantage of rapid hardware performance
 improvements. The small applications created with Vu run quite well on 5 year
-old hardware and have minimal processing impact on more recent machines:
+old hardware and have minimal processing impact on more recent machines-
 and this will only get better.
 
 Minimizing optimization specific code is part of keeping the Vu code base maintainable.
