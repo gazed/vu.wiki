@@ -2,35 +2,39 @@
 ## Why create a new engine?
 
 In general the first rule of creating a game engine is: "don't create a game engine".
-However, in the case of Vu, the why is nicely summarized in
+However, in the case of Vu, why is explained by the addictive
+simplicity of the go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
-Its to late for me to be a successful C++/C# game programmer, but it may not be to late for you.
-Flee now to one of the commercial engines while you still can.
+Flee now to an engine with legacy language support while you still can.
 
 <a name='garbageCollection'/>
 ## What about garbage collection?
 
-This is a concern and is being handled mostly by carefully allocating and keeping anything
-that needs to be reused each update - since updates happend 50-60 times a second.
-Be aware of it, but overall there are likely many other areas for engine optimization
-that need to be profiled and dealt with before garbage collection is an issue.
+Vu carefully allocates and keeps per update variables to avoid
+garbage collection - since updates happen 50-60 times a second.
 
-This is also handled by leaving memory allocation under control of the application.
-This approach is apparent in the Vu linear math library where there is no side-effect or implicit allocation.
+The other approach to garbage collection is to leave memory allocation to the Application.
+For example all linear math instances, like vectors and matricies, must be explicitly created
+thus avoiding side-effect or implicit allocation.
 
 <a name='optimization'/>
 ## Is the engine optimized?
 
-Minimal at best. In one sense, optimization is application specific,
-related to the number of draw-calls and verticies. Mobile applications
-likely deal with hundreds of objects and thousands of verticies rather
-than thousands of objects, and tens-of-thousands verticies that a desktop can handle.
+Enough for small applications. Internal optimization is overshadowed by application
+and device specific needs related to the number of draw-calls and verticies.
+For example mobile applications likely want to deal with hundreds of objects and thousands
+of verticies rather than thousands of objects, and tens-of-thousands verticies
+that a desktop can handle.
 
-In another sense, performance is device dependent. Performance of the Vu engine
-can be easily and massively increased by moving to a more powerful machine.
-The small applications that have been created with Vu run quite well on 5 year
-old hardware and are have minimal processing impact on more recent machines:
+Additionally there is a cunning plan to take advantage of rapid hardware performance
+improvements. The small applications created with Vu run quite well on 5 year
+old hardware and have minimal processing impact on more recent machines:
 and this will only get better.
 
-Minimizing optimization specific code to where it best suits an application
-is part of keeping the Vu code base maintainable.
+Minimizing optimization specific code is part of keeping the Vu code base maintainable.
+
+<a name='newFeatures'/>
+## I need a feature? 
+
+Always happy to help.
+Raise a github issue or email problem.solved at galvanizedlogic.com.
