@@ -68,7 +68,7 @@ philosophy of Go.
 By design Vu is self contained. Vu not only actively avoids 3rd party dependencies,
 but also attempts to minimize the technology base by using Go whereever possible.
 Other languages are used only where necessary for OS or render specific integration.
-Ideally being self containted with fewer dependencies and technologies results in:
+Ideally being self contained with fewer dependencies and technologies results in:
 * Quicker developer setup time.
 * Less technology for developers to master.
 * Complete control over the application and engine.
