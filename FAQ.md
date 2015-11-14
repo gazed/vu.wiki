@@ -27,7 +27,7 @@ likely deal with hundreds of objects and thousands of verticies rather
 than thousands of objects, and tens-of-thousands verticies that a desktop can handle.
 
 In another sense, performance is device dependent. Performance of the Vu engine
-can be easily and massively increased by moving to a more powerfull machine.
+can be easily and massively increased by moving to a more powerful machine.
 The small applications that have been created with Vu run quite well on 5 year
 old hardware and are have minimal processing impact on more recent machines:
 and this will only get better.
