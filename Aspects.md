@@ -1,5 +1,5 @@
 Some engine design parts, like physics, rendering, loading, etc. are packaged separately
-and documented using go docs. Other engine design aspects are more nebulous
+and documented using godoc. Other engine design aspects are more nebulous
 and touch multiple files. The following sections provide some pointers
 of what and where to look when dealing with these other design aspects.
 
