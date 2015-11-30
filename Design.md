@@ -7,10 +7,9 @@
 <a name="overview" />
 ## Design Overview
 
-The design overview is intended as a roadmap of where to find the major
-pieces of functionality and to get a feel of how they relate to one another.
-Packages both group and separate blocks of functionality. Package specifics
-are documented using godoc.
+The design overview is intended as a roadmap, identifying the major
+pieces of functionality and how they relate to one another. 
+Package specifics are documented using godoc.
 
 [[images/design-overview.png]]
 
