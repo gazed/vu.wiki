@@ -1,8 +1,8 @@
 1. <a href="#overview">Design Overview</a>
 1. <a href="#aspects">Design Aspects</a>
-2. <a href="#concurrency">Concurrency</a>
-2. <a href="#entities">Entity Component System</a>
-2. <a href="#scenes">Scenes</a>
+  * <a href="#concurrency">Concurrency</a>
+  * <a href="#entities">Entity Component System</a>
+  * <a href="#scenes">Scenes</a>
 
 <a name="overview" />
 ## Design Overview
@@ -13,6 +13,11 @@ Packages both group and separate blocks of functionality. Package specifics
 are documented using godoc.
 
 [[images/design-overview.png]]
+
+The 3D app is for you to create. The <tt>vu/eg</tt> examples are essentially
+small apps. The <tt>vu</tt> package wraps the core packages and presents a unified API.
+The Utility packages are separate from the vu engine and are
+available as needed by the application.
 
 <a name="aspects" />
 ## Design Aspects
