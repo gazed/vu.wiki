@@ -4,7 +4,7 @@
 Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
 subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>,
-eg: <tt>rt.go tr.go</tt>. These have a main loop looking like:
+eg: <tt>rt.go tr.go</tt>. These have a main loop as seen below:
 ``` go
 dev := device.New("App Title", 400, 400, 512, 512)
 initialize()            // app specific: init render layer, scene, etc...
