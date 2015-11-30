@@ -1,7 +1,41 @@
-<a name='whyEngine'/>
-## Why create a new engine?
+<a name='getStarted'/>
+## How do I get started?
 
-In general the first rule of creating a game engine is: "don't create a game engine".
+Download the vu engine and run the examples as per the project README.
+After that it depends on what you want to do. Some examples only use
+the vu subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>, eg: <tt>rt.go tr.go</tt>.
+These have a main loop looking like:
+``` go
+dev := device.New("App Title", 400, 400, 512, 512)
+initialize()            // app specific: init render layer, scene, etc...
+dev.Open()              // open window.
+for dev.IsAlive() {
+	updateState(dev)    // app specific.
+	drawScene()         // app specific.
+	dev.SwapBuffers()
+}
+dev.Dispose()
+```
+
+Most examples use the engine and startup like.
+``` go
+app := &app{}
+vu.New(app, "App Title", 400, 100, 800, 600)
+```
+and run within the <tt>vu.App</tt> interface engine callbacks:
+``` go
+func (a *app) Create(eng vu.Eng, s *vu.State) {
+    // appl specific: one time callback to initialize state.
+}
+func (a *app) Update(eng vu.Eng, in *vu.Input, s *vu.State) {
+    // appl specific: recurring callback to update state.
+}
+```
+
+<a name='whyEngine'/>
+## Why create a new 3D engine?
+
+In general the first rule of creating a 3D engine is: "don't create a 3D engine".
 However, in the case of Vu, why is explained by the addictive
 simplicity of the Go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
@@ -34,7 +68,7 @@ and this will only get better.
 Minimizing optimization specific code is part of keeping the Vu code base maintainable.
 
 <a name='newFeatures'/>
-## I need a feature? 
+## What if I need a feature?
 
 Always happy to help.
 Raise a github issue or email problem.solved at galvanizedlogic.com.

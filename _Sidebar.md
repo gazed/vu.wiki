@@ -1,3 +1,3 @@
 * [Home](https://github.com/gazed/vu/wiki)
-* [Design Aspects](https://github.com/gazed/vu/wiki/Aspects)
+* [Design Notes](https://github.com/gazed/vu/wiki/Design)
 * [FAQ](https://github.com/gazed/vu/wiki/FAQ)
