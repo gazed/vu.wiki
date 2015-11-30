@@ -1,13 +1,27 @@
-Some engine design parts, like physics, rendering, loading, etc. are packaged separately
-and documented using godoc. Other engine design aspects touch multiple files within the core vu package. The following sections provide some pointers
-of where to look when dealing with these other design aspects.
+1. <a href="#overview">Design Overview</a>
+1. <a href="#aspects">Design Aspects</a>
+2. <a href="#concurrency">Concurrency</a>
+2. <a href="#entities">Entity Component System</a>
+2. <a href="#scenes">Scenes</a>
 
-1. <a href="#concurrency">Concurrency</a>
-1. <a href="#entities">Entity Component System</a>
-1. <a href="#scenes">Scenes</a>
+<a name="overview" />
+## Design Overview
+
+The design overview is intended as a roadmap of where to find the major
+pieces of functionality and to get a feel of how they relate to one another.
+Packages both group and separate blocks of functionality. Package specifics
+are documented using godoc.
+
+[[images/design-overview.png]]
+
+<a name="aspects" />
+## Design Aspects
+
+Some engine design aspects affect multiple files within the core vu package.
+The following sections provide some pointers of where to look when dealing with these other design aspects.
 
 <a name="concurrency" />
-## Concurrency
+#### Concurrency
 
 Vu concurrency attempts to follow the Go best practice
 of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
@@ -17,7 +31,7 @@ There are 3 goroutines that pass ownership of data over channels:
 * loader (<tt>loader.go</tt>) Disk based asset importer used to transform file assets into memory resident data.
 
 <a name="entities" />
-## Entity Component System
+#### Entity Component System
 
 Vu internally groups application created instances for easier processing.
 For example, physics bodies are grouped so they can be processed by the physics simulation each update.
@@ -28,7 +42,7 @@ The Vu entity component system is centered in the following two classes:
 * <tt>eng.go</tt> Groups different application instance for easier processing.
 
 <a name="scenes" />
-## Scenes
+#### Scenes
 
 A scene is the engines intermediate view of application created instances associated with loaded assets.
 Processing a scene involves massaging scene data into a form easily managed by video and audio devices.

@@ -1,10 +1,10 @@
 <a name='getStarted'/>
 ## How do I get started?
 
-Download the vu engine and run the examples as per the project README.
+Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
-the vu subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>, eg: <tt>rt.go tr.go</tt>.
-These have a main loop looking like:
+subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>,
+eg: <tt>rt.go tr.go</tt>. These have a main loop looking like:
 ``` go
 dev := device.New("App Title", 400, 400, 512, 512)
 initialize()            // app specific: init render layer, scene, etc...
@@ -17,7 +17,7 @@ for dev.IsAlive() {
 dev.Dispose()
 ```
 
-Most examples use the engine and startup like.
+Most examples use the <tt>vu</tt> engine package and startup like.
 ``` go
 app := &app{}
 vu.New(app, "App Title", 400, 100, 800, 600)
@@ -25,10 +25,10 @@ vu.New(app, "App Title", 400, 100, 800, 600)
 and run within the <tt>vu.App</tt> interface engine callbacks:
 ``` go
 func (a *app) Create(eng vu.Eng, s *vu.State) {
-    // appl specific: one time callback to initialize state.
+    // app specific: one time callback to initialize state.
 }
 func (a *app) Update(eng vu.Eng, in *vu.Input, s *vu.State) {
-    // appl specific: recurring callback to update state.
+    // app specific: recurring callback to update state.
 }
 ```
 
