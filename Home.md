@@ -39,7 +39,7 @@ or small teams of developers.
 * Setting up the development environment can be as easy as installing Go and an OS specific compiler.
 * There are minimal dependencies in order to avoid transitive dependency issues.
   If it could be included in Vu, it was - at least some of it.
-  There is a math library, physics simulation, os device layer, rendering, asset loading, etc.
+  There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
 * Easy to extend. Vu is intended to be copied locally and modified to handle application specific needs.
 
 Vu attempts to benefit from Go - a modern general purpose programming language that provides:
@@ -73,9 +73,6 @@ Ideally being self contained with fewer dependencies and technologies results in
 * Less technology for developers to master.
 * Complete control over the application and engine.
 
-The cost of being small and self-contained is a distinct lack of functionality
-that is is available from fully featured third party libraries.
-
 <a name="how" />
 ## How To Use Vu?
 
@@ -85,8 +82,7 @@ download a copy and modify it to suit the need of a specific application suite.
 
 #### The App IS The Editor
 
-Apologies up front to level designers and asset creators. There is a distinct lack of an 3D editor.
-While less than ideal, indeed downright ugly, the lack of an editor can be kludged using a
-working application as a makeshift editor. Once programmers have provided a working application
+Apologies up front to level designers and asset creators. There is no 3D editor however
+a working application can be used as a makeshift editor. Once programmers have provided a working application
 with stub 3D assets, the artists and modellers can polish and finish the application by replacing
 the stub assets.
