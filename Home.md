@@ -73,10 +73,8 @@ Ideally being self contained with fewer dependencies and technologies results in
 * Less technology for developers to master.
 * Complete control over the application and engine.
 
-The cost of being small and self-contained is lack of functionality by 
-missing out on fully featured third party libraries.
-Attempts to provide more functionality internally increases code size and complexity...
-and this has already been done by other 3D engines.
+The cost of being small and self-contained is a distinct lack of functionality
+that is is available from fully featured third party libraries.
 
 <a name="how" />
 ## How To Use Vu?
@@ -85,9 +83,10 @@ Vu is very programmer centric.
 While Vu is provided on github as a library, the intent is that each dev team will
 download a copy and modify it to suit the need of a specific application suite.
 
-#### The Game IS The Editor
+#### The App IS The Editor
 
-Apologies up front to level designers and asset creators. There is a distinct lack of an application editor.
-While less than ideal, indeed downright ugly, the lack of an editor can be worked around by creating a
-working application as a makeshift editor. Once provided with a working application and stub 3D assets,
-artists and modelers can modify the stub assets to finalize the application.
+Apologies up front to level designers and asset creators. There is a distinct lack of an 3D editor.
+While less than ideal, indeed downright ugly, the lack of an editor can be kludged using a
+working application as a makeshift editor. Once programmers have provided a working application
+with stub 3D assets, the artists and modellers can polish and finish the application by replacing
+the stub assets.
