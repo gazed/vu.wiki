@@ -16,7 +16,8 @@ Package specifics are documented using godoc.
 From top to bottom:
 * The 3D app is for you to create.
   Look at the <tt>vu/eg</tt> package for examples of small apps.
-* Core packages used and wrapped by the engine <tt>vu</tt> package which presents a unified API.
+* Core packages are used and wrapped by the <tt>vu</tt> engine package which adds
+  value and presents a unified API.
 * Utility packages are optional support packages for 3D applications.
   They are not used by the core engine packages.
 * The engine interacts with the user through a platform dependent OS.
