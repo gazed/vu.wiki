@@ -1,5 +1,5 @@
 1. <a href="#overview">Design Overview</a>
-1. <a href="#aspects">Design Aspects</a>
+2. <a href="#aspects">Design Aspects</a>
   * <a href="#concurrency">Concurrency</a>
   * <a href="#entities">Entity Component System</a>
   * <a href="#scenes">Scenes</a>
@@ -8,15 +8,18 @@
 ## Design Overview
 
 The design overview is intended as a roadmap, identifying the major
-pieces of functionality and how they relate to one another. 
+pieces of functionality and how they relate to one another.
 Package specifics are documented using godoc.
 
 [[images/design-overview.png]]
 
-The 3D app is for you to create. The <tt>vu/eg</tt> examples are essentially
-small apps. The <tt>vu</tt> package wraps the core packages and presents a unified API.
-The Utility packages are separate from the vu engine and are
-available as needed by the application.
+From top to bottom:
+* The 3D app is for you to create.
+  Look at the <tt>vu/eg</tt> package for examples of small apps.
+* Core packages used and wrapped by the engine <tt>vu</tt> package which presents a unified API.
+* Utility packages are optional support packages for 3D applications.
+  They are not used by the core engine packages.
+* The engine interacts with the user through a platform dependent OS.
 
 <a name="aspects" />
 ## Design Aspects
@@ -30,9 +33,9 @@ The following sections provide some pointers of where to look when dealing with 
 Vu concurrency attempts to follow the Go best practice
 of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
 There are 3 goroutines that pass ownership of data over channels:
-* machine (<tt>vu.go</tt>) Device facing main thread that handles all OS/GPU interaction.
-* engine (<tt>eng.go</tt>) Application facing state updater. All application visible API methods are handled here.
-* loader (<tt>loader.go</tt>) Disk based asset importer used to transform file assets into memory resident data.
+* machine <tt>vu.go</tt>. Device facing main thread that handles all OS/GPU interaction.
+* engine <tt>eng.go</tt>. Application facing state updater. All application visible API methods are handled here.
+* loader <tt>loader.go</tt>. Disk based asset importer used to transform file assets into memory resident data.
 
 <a name="entities" />
 #### Entity Component System
@@ -43,13 +46,14 @@ The Vu entity component system is centered in the following two classes:
 * <tt>pov.go</tt> Application facing API allowing the creation of engine instances
                   like models, physics bodies, lights, etc.
                   Internally it calls <tt>eng</tt> to group the instances.
-* <tt>eng.go</tt> Groups different application instance for easier processing.
+* <tt>eng.go</tt> Groups different application instances for easier processing.
 
 <a name="scenes" />
 #### Scenes
 
-A scene is the engines intermediate view of application created instances associated with loaded assets.
-Processing a scene involves massaging scene data into a form easily managed by video and audio devices.
+A scene is the engines intermediate view of application created instances
+that have been associated with loaded assets.
+Processing a scene involves transforming scene data so it can be easily managed by video and audio devices.
 The scene graph (transform hierarchy) and scene manager can be found in:
 * <tt>eng.go</tt> High level control of the timing loop that determines when to call Application update
                   and when to render. Holds the root of the transform hierarchy.
