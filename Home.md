@@ -54,7 +54,7 @@ Vu attempts to benefit from Go - a modern general purpose programming language t
 Vu provides an alternative for small agile teams wishing to program 3D
 applications in a modern systems language. There are plenty of large,
 capable, and fully featured 3D engines, both commercial and open source,
-able to meet the needs of larger teams wishing to use legacy languages.
+able to meet the needs of big teams wishing to use legacy languages.
 
 <a name="principles" />
 ## Design Principles
