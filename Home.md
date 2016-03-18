@@ -59,9 +59,9 @@ able to meet the needs of big teams wishing to use legacy languages.
 <a name="principles" />
 ## Design Principles
 
-By design Vu is small, less than 22,000 lines of code, and partitioned into recognizable
-areas like asset loading, OS integration, physics, etc. The idea is that a smaller
-and layered code base is more maintainable by a small team. This is also an attempt at applying the
+By design Vu is small, less than 25,000 lines of code, and partitioned into recognizable
+areas like asset loading, OS integration, physics, etc. The idea is that a tiny
+modular code base is more maintainable by a small team. This is also an attempt at applying the
 ["Less is More"](http://commandcenter.blogspot.ca/2012/06/less-is-exponentially-more.html)
 philosophy of Go.
 
@@ -78,11 +78,11 @@ Ideally being self contained with fewer dependencies and technologies results in
 
 Vu is very programmer centric.
 While Vu is provided on github as a library, the intent is that each dev team will
-download a copy and modify it to suit the need of a specific application suite.
+download a copy and modify it to suit the needs of a specific application suite.
 
 #### The App IS The Editor
 
 Apologies up front to level designers and asset creators. There is no 3D editor however
-a working application can be used as a makeshift editor. Once programmers have provided a working application
-with stub 3D assets, the artists and modellers can polish and finish the application by replacing
-the stub assets.
+a working application can be used as an editor replacement. Once programmers provide a
+working application with stub 3D assets, the artists and modellers can polish and finish
+the application by replacing the stub assets.
