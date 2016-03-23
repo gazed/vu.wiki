@@ -9,8 +9,7 @@
 ## Vu
 
 Vu, virtual universe, is a 3D engine supporting 3D applications.
-While Vu can be used to create computer games,
-it can equally be used for scientific visualization, research purposes,
+Vu can be used to create computer games, scientific visualization, research purposes,
 and as a platform for teaching and learning 3D programming.
 
 Vu is intended for high velocity delivery of small 3D applications by individuals
