@@ -3,7 +3,7 @@
 
 Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
-subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>,
+subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>.
 Most examples use the <tt>vu</tt> engine package and startup like.
 ``` go
 app := &app{}
