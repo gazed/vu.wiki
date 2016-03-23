@@ -4,19 +4,6 @@
 Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
 subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>,
-eg: <tt>rt.go tr.go</tt>. These have a main loop as seen below:
-``` go
-dev := device.New("App Title", 400, 400, 512, 512)
-initialize()            // app specific: init render layer, scene, etc...
-dev.Open()              // open window.
-for dev.IsAlive() {
-	updateState(dev)    // app specific.
-	drawScene()         // app specific.
-	dev.SwapBuffers()
-}
-dev.Dispose()
-```
-
 Most examples use the <tt>vu</tt> engine package and startup like.
 ``` go
 app := &app{}
@@ -37,7 +24,7 @@ func (a *app) Update(eng vu.Eng, in *vu.Input, s *vu.State) {
 
 In general the first rule of creating a 3D engine is: "don't create a 3D engine".
 However, in the case of Vu, why is explained by the addictive
-simplicity of the Go language: nicely commented on in
+simplicity and productivity of the Go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
 Flee now to an engine with legacy language support while you still can.
 
@@ -49,7 +36,7 @@ and keeps per update variables to avoid recurring allocation and garbage collect
 
 Two: where possible, memory allocation is explicit and left to the Application.
 For example all linear math instances, like vectors and matricies,
-must be explicitly created.
+must be explicitly created by the Application.
 
 <a name='optimization'/>
 ## Is the engine optimized?
@@ -59,13 +46,12 @@ and device specific needs related to the number of draw-calls and verticies.
 For example mobile applications likely want to deal with hundreds of objects
 and thousands of verticies rather than thousands of objects, and tens-of-thousands
 verticies that a desktop can handle.
+Minimizing optimization specific code is part of keeping the Vu code base maintainable.
 
 Additionally there is a cunning plan to take advantage of rapid hardware performance
 improvements. The small applications created with Vu run quite well on 5 year
 old hardware and have minimal processing impact on more recent machines.
 This will only get better.
-
-Minimizing optimization specific code is part of keeping the Vu code base maintainable.
 
 <a name='newFeatures'/>
 ## What if I need a feature?

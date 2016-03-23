@@ -1,10 +1,9 @@
 [[images/logo-white.png]]
 
 1. <a href="#intro">Vu</a>
-1. <a href="#purpose">Why Use Vu?</a>
 1. <a href="#problem">What Problem Does Vu Solve?</a>
 1. <a href="#principles">Design Principles</a>
-1. <a href="#how">How To Use Vu?</a>
+1. <a href="#background">Background</a>
 
 <a name="intro" />
 ## Vu
@@ -14,7 +13,61 @@ While Vu can be used to create computer games,
 it can equally be used for scientific visualization, research purposes,
 and as a platform for teaching and learning 3D programming.
 
-#### Vu History
+Vu is intended for high velocity delivery of small 3D applications by individuals
+or small teams of developers.
+* Setting up the development environment can be as easy as installing Go and an OS specific compiler.
+* Everything is included to minimize dependencies and avoid transitive dependency issues.
+  There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
+* Easy to extend. Vu is intended to be copied locally and modified to handle application specific needs.
+
+Vu strengths and design are based on Go - a modern general purpose programming language that provides:
+* Excellent concurrency support.
+* Excellent core library, build, testing, and profiling support.
+* A keen focus on programmer productivity that includes blazing compile times.
+
+<a name="problem" />
+## What Problem Does Vu Solve?
+
+The problem is that there is no agile small-team engine based on
+a modern programming language.
+There are plenty of large, capable, and fully featured 3D engines,
+both commercial and open source, able to meet the needs of big teams
+wishing to use legacy languages.
+
+Vu directly address this problem.
+* Vu is based on a modern compiled language with a spec that can be read in an afternoon.
+* Vu uses a small technology footprint such that Vu, a text editor, and a compiler is all
+  that is necessary to build and ship a game. Vu avoids the time investment needed
+  to master platform specific IDEs and game engine editors.
+* Vu is maintainable and extendable. At less than 25,000loc with the largest module at 2,500loc,
+  it allows a single programmer to get a good understanding of any given part in a few days.
+* Vu provides small working examples to explore each 3D programming concept
+  (audio, rendering, physics, loading assets, devices, scene graphs, lighting, shaders, etc..).
+
+<a name="principles" />
+## Design Principles
+
+By design Vu is small, less than 25,000 lines of code, and partitioned into recognizable
+areas like asset loading, OS integration, physics, etc. The idea is that a tiny
+modular code base is more maintainable by a small team. Vu is also an attempt at applying the
+["Less is More"](http://commandcenter.blogspot.ca/2012/06/less-is-exponentially-more.html)
+philosophy of Go to a 3D engine.
+
+By design Vu is self contained. Vu not only actively avoids 3rd party dependencies,
+but also attempts to minimize the technology base by using Go wherever possible.
+Other languages are used only when necessary for OS or render specific integration.
+Ideally being self contained with fewer dependencies and technologies results in:
+* Quicker developer setup time.
+* Less technology for developers to master.
+* Complete control over the application and engine.
+
+By design Vu is programmer centric.
+For example, there is no 3D asset editor. A working application is used as an
+editor replacement. Programmers create a working application with stub 3D assets.
+Artists and modellers then polish and finish the application by replacing the stub assets.
+
+<a name="background" />
+## Background
 
 Vu originated from the desire to create 3D applications using the Go language.
 Started in 2012 when Go version 1 became available, the engine and an example
@@ -30,59 +83,3 @@ The code base has additional links to background information and future possibil
 
 Anything worthwhile in Vu can be attributed directly to this wealth of online support.
 Any problems in Vu are purely the responsibility of the author.
-
-<a name="purpose" />
-## Why Use Vu?
-
-Vu is intended for high velocity delivery of small 3D applications by individuals
-or small teams of developers.
-* Setting up the development environment can be as easy as installing Go and an OS specific compiler.
-* There are minimal dependencies in order to avoid transitive dependency issues.
-  If it could be included in Vu, it was - at least some of it.
-  There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
-* Easy to extend. Vu is intended to be copied locally and modified to handle application specific needs.
-
-Vu attempts to benefit from Go - a modern general purpose programming language that provides:
-* Excellent concurrency support.
-* Excellent build, testing, and profiling support.
-* Improved programmer productivity.
-* Fast compiles.
-
-<a name="problem" />
-## What Problem Does Vu Solve?
-
-Vu provides an alternative for small agile teams wishing to program 3D
-applications in a modern systems language. There are plenty of large,
-capable, and fully featured 3D engines, both commercial and open source,
-able to meet the needs of big teams wishing to use legacy languages.
-
-<a name="principles" />
-## Design Principles
-
-By design Vu is small, less than 25,000 lines of code, and partitioned into recognizable
-areas like asset loading, OS integration, physics, etc. The idea is that a tiny
-modular code base is more maintainable by a small team. This is also an attempt at applying the
-["Less is More"](http://commandcenter.blogspot.ca/2012/06/less-is-exponentially-more.html)
-philosophy of Go.
-
-By design Vu is self contained. Vu not only actively avoids 3rd party dependencies,
-but also attempts to minimize the technology base by using Go wherever possible.
-Other languages are used only when necessary for OS or render specific integration.
-Ideally being self contained with fewer dependencies and technologies results in:
-* Quicker developer setup time.
-* Less technology for developers to master.
-* Complete control over the application and engine.
-
-<a name="how" />
-## How To Use Vu?
-
-Vu is very programmer centric.
-While Vu is provided on github as a library, the intent is that each dev team will
-download a copy and modify it to suit the needs of a specific application suite.
-
-#### The App IS The Editor
-
-Apologies up front to level designers and asset creators. There is no 3D editor however
-a working application can be used as an editor replacement. Once programmers provide a
-working application with stub 3D assets, the artists and modellers can polish and finish
-the application by replacing the stub assets.
