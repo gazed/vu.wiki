@@ -31,10 +31,10 @@ Flee now to an engine with legacy language support while you still can.
 <a name='garbageCollection'/>
 ## What about garbage collection?
 
-One: given that updates happen 50-60 times a second - Vu carefully allocates
-and keeps per update variables to avoid recurring allocation and garbage collection.
+Vu carefully allocates and keeps per update variables to avoid
+recurring allocation and garbage collection.
 
-Two: where possible, memory allocation is explicit and left to the Application.
+Where possible, memory allocation is explicit and left to the Application.
 For example all linear math instances, like vectors and matricies,
 must be explicitly created by the Application.
 
