@@ -1,3 +1,9 @@
+1. <a href="#getStarted">How do I get started?</a>
+1. <a href="#whyEngine">Why create a new 3D engine?</a>
+1. <a href="#garbageCollection">What about garbage collection?</a>
+1. <a href="#optimization">Is the engine optimized?</a>
+1. <a href="#newFeatures">What if I need a feature?</a>
+
 <a name='getStarted'/>
 ## How do I get started?
 
