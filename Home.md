@@ -8,16 +8,15 @@
 <a name="intro" />
 ## Vu
 
-Vu, virtual universe, is a 3D engine supporting 3D applications.
-Vu can be used to create computer games, scientific visualization, research purposes,
-and as a platform for teaching and learning 3D programming.
+Vu, virtual universe, is a 3D engine that accelerates the creation of 3D applications.
+Vu can be used for creating computer games, 3D scientific research visualization platforms,
+and as a base for teaching and learning 3D programming.
 
 Vu is intended for high velocity delivery of small 3D applications by individuals
 or small teams of developers.
-* Setting up the development environment can be as easy as installing Go and an OS specific compiler.
-* Everything is included to minimize dependencies and avoid transitive dependency issues.
-  There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
-* Easy to extend. Vu is intended to be copied locally and modified to handle application specific needs.
+* **Fast setup**. Setting up the development environment can be as easy as installing Go and an OS specific compiler.
+* **Minimal dependencies**. Everything is included to minimize dependencies and avoid transitive dependency issues. There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
+* **Easy to extend**. Vu is intended to be copied locally and modified to handle application specific needs.
 
 Vu strengths and design are based on Go - a modern general purpose programming language that provides:
 * Excellent concurrency support.
@@ -27,29 +26,29 @@ Vu strengths and design are based on Go - a modern general purpose programming l
 <a name="problem" />
 ## What Problem Does Vu Solve?
 
-The problem is that there is no agile small-team engine based on
-a modern programming language.
+There was no agile small-team 3D engine based on a modern programming language.
 There are plenty of large, capable, and fully featured 3D engines,
 both commercial and open source, able to meet the needs of big teams
 wishing to use legacy languages.
 
-Vu directly address this problem.
-* Vu is based on a modern compiled language with a spec that can be read in an afternoon.
+Vu directly addressed this problem.
+* Vu is based on a modern compiled language with a [spec](https://golang.org/ref/spec) that
+  can be read in an afternoon.
 * Vu uses a small technology footprint such that Vu, a text editor, and a compiler is all
   that is necessary to build and ship a game. Vu avoids the time investment needed
   to master platform specific IDEs and game engine editors.
-* Vu is maintainable and extendable. At less than 25,000loc with the largest module at 2,500loc,
-  it allows a single programmer to get a good understanding of any given part in a few days.
-* Vu provides small working examples to explore each 3D programming concept
-  (audio, rendering, physics, loading assets, devices, scene graphs, lighting, shaders, etc..).
+* Vu is maintainable and extendable. Given that the largest module is less than 2,500 lines of code,
+  a single programmer is able to form a good understanding of any given part in a few days.
+* Vu provides small working examples to explore each 3D programming concept:
+  audio, rendering, physics, loading assets, devices, scene graphs, lighting, shaders, etc..
 
 <a name="principles" />
 ## Design Principles
 
-By design Vu is small, less than 25,000 lines of code, and partitioned into recognizable
+By design Vu is small, in total less than 25,000 lines of code, and partitioned into recognizable
 areas like asset loading, OS integration, physics, etc. The idea is that a tiny
-modular code base is more maintainable by a small team. Vu is also an attempt at applying the
-["Less is More"](http://commandcenter.blogspot.ca/2012/06/less-is-exponentially-more.html)
+modular code base is more maintainable and usable by a small team.
+Vu applies the ["Less is More"](http://commandcenter.blogspot.ca/2012/06/less-is-exponentially-more.html)
 philosophy of Go to a 3D engine.
 
 By design Vu is self contained. Vu not only actively avoids 3rd party dependencies,
