@@ -7,7 +7,7 @@
 [![eg/tr.go](images/tr.png)](https://github.com/gazed/vu/blob/master/eg/tr.go)
 [eg/tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) Spinning Triangle
 
-[![eg/sf.go](images/tr.png)](https://github.com/gazed/vu/blob/master/eg/sf.go)
+[![eg/sf.go](images/sf.png)](https://github.com/gazed/vu/blob/master/eg/sf.go)
 [eg/sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) Shader Fire
 
 <a name='vuEngine'/>
