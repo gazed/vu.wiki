@@ -1,8 +1,13 @@
+Examples are used to demonstrate and test specific areas of functionality.
+Examples are added and updated as engine functionality is added or changed.
+
 1. <a href="#noEngine">Base Package Examples</a>
 1. <a href="#vuEngine">Engine Examples</a>
 
 <a name='noEngine'/>
 ## Base Package Examples
+
+Base engine examples do not use the top level vu engine package.
 
 [![eg/tr.go](images/tr.png)](https://github.com/gazed/vu/blob/master/eg/tr.go)
 [eg/tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) 
@@ -12,7 +17,7 @@ Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate, 
 [![eg/sf.go](images/sf.png)](https://github.com/gazed/vu/blob/master/eg/sf.go)
 [eg/sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go)
 
-Demonstrates shader only rendering using a shader from [https://www.shadertoy.com](https://www.shadertoy.com).
+Demonstrates shader only rendering using a shader based on an example that was once available on [https://www.shadertoy.com](https://www.shadertoy.com).
 
 [![eg/rt.go](images/rt.png)](https://github.com/gazed/vu/blob/master/eg/rt.go)
 [eg/rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go)
@@ -61,7 +66,7 @@ Demonstrates physics collisions.
 Demonstrates a 3D terrain mesh generated from a procedurally generated height map.
 
 [![eg/ps.go](images/ps.png)](https://github.com/gazed/vu/blob/master/eg/ps.go)
-[eg/ps.go](https://github.com/gazed/vu/blob/master/eg/ps.go) Particle System
+[eg/ps.go](https://github.com/gazed/vu/blob/master/eg/ps.go)
 
 Demonstrates both GPU based and CPU based particles. Particles are generally expected
 to be lightweight, using but a single vertex per particle.
