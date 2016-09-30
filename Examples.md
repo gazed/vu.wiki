@@ -1,5 +1,6 @@
-Examples are used to demonstrate and test specific areas of functionality.
-Examples are added and updated as engine functionality is added or changed.
+Examples are small working programs used to demonstrate and test specific areas of engine functionality.
+Examples are added and updated as engine functionality is added or changed. Please refer to the
+individual example source code for more information.
 
 1. <a href="#noEngine">Base Package Examples</a>
 1. <a href="#vuEngine">Engine Examples</a>
@@ -7,30 +8,41 @@ Examples are added and updated as engine functionality is added or changed.
 <a name='noEngine'/>
 ## Base Package Examples
 
-Base engine examples do not use the top level vu engine package.
+Base engine examples do not use the top level vu engine package, relying directly
+on the render and device packages. They are used to test the base packages and ensure
+usefulness independently from the main engine vu package.
 
 [![eg/tr.go](images/tr.png)](https://github.com/gazed/vu/blob/master/eg/tr.go)
-[eg/tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) 
+[eg/tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go)
 
-Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate, populate, and bind vertex buffers as well as shader programs. Demonstrates rotation using quaternions.
+Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate, populate,
+and bind vertex buffers as well as shader programs. Demonstrates rotation using quaternions.
+A form of "hello world" for 3D programs.
 
 [![eg/sf.go](images/sf.png)](https://github.com/gazed/vu/blob/master/eg/sf.go)
 [eg/sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go)
 
-Demonstrates shader only rendering using a shader based on an example that was once available on [https://www.shadertoy.com](https://www.shadertoy.com).
+Demonstrates shader only rendering using a shader that was once available
+on [https://www.shadertoy.com](https://www.shadertoy.com).
 
 [![eg/rt.go](images/rt.png)](https://github.com/gazed/vu/blob/master/eg/rt.go)
 [eg/rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go)
 
-Included as a reminder of how raytracing, based on a classic example, is separate from a normal rendering engine. 
+Included as a reminder of how raytracing, based on a classic example, is very separate
+from a normal rendering engine.
 
 <a name='vuEngine'/>
 ## Engine Examples
 
+Engine examples take advantage of the main vu package. These examples create and
+register with the vu engine. They then communicate with the engine through the
+Create and Update methods and Eng, Pov, and other instances.
+
 [![eg/bb.go](images/bb.png)](https://github.com/gazed/vu/blob/master/eg/bb.go)
 [eg/bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go)
 
-Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which are 2D images that always face the viewer so that they appear 3D.
+Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
+are 2D images that always face the viewer so that they appear 3D.
 
 [![eg/lt.go](images/lt.png)](https://github.com/gazed/vu/blob/master/eg/lt.go)
 [eg/lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go)
@@ -58,7 +70,7 @@ the child objects.
 [![eg/cr.go](images/cr.png)](https://github.com/gazed/vu/blob/master/eg/cr.go)
 [eg/cr.go](https://github.com/gazed/vu/blob/master/eg/cr.go)
 
-Demonstrates physics collisions.
+Demonstrates physics collisions for spheres and boxes.
 
 [![eg/tm.go](images/tm.png)](https://github.com/gazed/vu/blob/master/eg/tm.go)
 [eg/tm.go](https://github.com/gazed/vu/blob/master/eg/tm.go)
@@ -74,15 +86,15 @@ to be lightweight, using but a single vertex per particle.
 [![eg/rc.go](images/rc.png)](https://github.com/gazed/vu/blob/master/eg/rc.go)
 [eg/rc.go](https://github.com/gazed/vu/blob/master/eg/rc.go)
 
-Demonstrates mouse picking which is the ability to figure out which 3D objects 
+Demonstrates mouse picking which is the ability to figure out which 3D objects
 are hit when clicking the mouse.
 
 [![eg/ma.go](images/ma.png)](https://github.com/gazed/vu/blob/master/eg/ma.go)
 [eg/ma.go](https://github.com/gazed/vu/blob/master/eg/ma.go)
 
-Demonstrates models being animated using a separate bone system. This example
-affects all systems from loading animation data, updating the animation data each
-tick, and using animation aware shaders.
+Demonstrates models being animated using a separate bone system. Engine support for
+model animations can be found in all major engine systems: loading animation data,
+updating the animation data each tick, and using animation aware shaders.
 
 [![eg/ff.go](images/ff.png)](https://github.com/gazed/vu/blob/master/eg/ff.go)
 [eg/ff.go](https://github.com/gazed/vu/blob/master/eg/ff.go)
