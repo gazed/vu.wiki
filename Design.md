@@ -60,4 +60,4 @@ The scene graph (transform hierarchy) and scene manager can be found in:
                   and when to render. Holds the root of the transform hierarchy.
 * <tt>pov.go</tt> Transform hierarchy nodes created by the Application. The hierarchy can be traversed
                   to position 3D objects in world space.
-* <tt>scene.go</tt> Scene manager responsible for turning application created instances into render system draw calls.
+* <tt>frame.go</tt> Scene and frame manager responsible for turning application created instances into render system draw calls.
