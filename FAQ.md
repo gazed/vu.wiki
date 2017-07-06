@@ -1,11 +1,10 @@
-1. <a href="#getStarted">How do I get started?</a>
-1. <a href="#whyEngine">Why create a new 3D engine?</a>
-1. <a href="#garbageCollection">What about garbage collection?</a>
-1. <a href="#optimization">Is the engine optimized?</a>
-1. <a href="#newFeatures">What if I need a feature?</a>
+1. [How do I get started?](#getStarted)
+1. [Why create a new 3D engine?](#whyEngine)
+1. [What about garbage collection?](#garbageCollection)
+1. [Is the engine optimized?](#optimization)
+1. [What if I need a feature?](#newFeatures)
 
-<a name='getStarted'/>
-## How do I get started?
+## How do I get started?  <a name='getStarted'/>
 
 Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
@@ -25,8 +24,7 @@ func (a *app) Update(eng vu.Eng, in *vu.Input, s *vu.State) {
 }
 ```
 
-<a name='whyEngine'/>
-## Why create a new 3D engine?
+## Why create a new 3D engine?  <a name='whyEngine'/>
 
 In general the first rule of creating a 3D engine is: "don't create a 3D engine".
 However, in the case of Vu, why is explained by the addictive
@@ -34,8 +32,7 @@ simplicity and productivity of the Go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
 Flee now to an engine with legacy language support while you still can.
 
-<a name='garbageCollection'/>
-## What about garbage collection?
+## What about garbage collection?  <a name='garbageCollection'/>
 
 Vu carefully allocates and keeps per update variables to avoid
 recurring allocation and garbage collection.
@@ -44,8 +41,7 @@ Where possible, memory allocation is explicit and left to the Application.
 For example all linear math instances, like vectors and matricies,
 must be explicitly created by the Application.
 
-<a name='optimization'/>
-## Is the engine optimized?
+## Is the engine optimized?  <a name='optimization'/>
 
 Enough for small applications. Internal optimization is overshadowed by application
 and device specific needs related to the number of draw-calls and verticies.
@@ -59,8 +55,7 @@ improvements. The small applications created with Vu run quite well on 5 year
 old hardware and have minimal processing impact on more recent machines.
 This will only get better.
 
-<a name='newFeatures'/>
-## What if I need a feature?
+## What if I need a feature?  <a name='newFeatures'/>
 
 Always happy to help.
 Raise a github issue or email problem.solved at galvanizedlogic.com.

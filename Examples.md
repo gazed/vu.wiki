@@ -2,11 +2,10 @@ Examples are small working programs used to demonstrate and test specific areas 
 Examples are added and updated as engine functionality is added or changed. Please refer to the
 individual example source code for more information.
 
-1. <a href="#noEngine">Base Package Examples</a>
-1. <a href="#vuEngine">Engine Examples</a>
+1. [Base Package Examples](#noEngine)
+1. [Engine Examples](#vuEngine)
 
-<a name='noEngine'/>
-## Base Package Examples
+## Base Package Examples <a name='noEngine'/>
 
 Base engine examples do not use the top level vu engine package, relying directly
 on the render and device packages. They are used to test the base packages and ensure
@@ -31,8 +30,7 @@ on [https://www.shadertoy.com](https://www.shadertoy.com).
 Included as a reminder of how raytracing, based on a classic example, is very separate
 from a normal rendering engine.
 
-<a name='vuEngine'/>
-## Engine Examples
+## Engine Examples <a name='vuEngine'/>
 
 Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the

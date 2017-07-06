@@ -1,12 +1,11 @@
 [[images/logo-white.png]]
 
-1. <a href="#intro">Vu</a>
-1. <a href="#problem">What Problem Does Vu Solve?</a>
-1. <a href="#principles">Design Principles</a>
-1. <a href="#background">Background</a>
+1. [Vu](#intro)
+1. [What Problem Does Vu Solve?](#problem)
+1. [Design Principles](#principles)
+1. [Background](#background)
 
-<a name="intro" />
-## Vu
+## Vu <a name="intro" />
 
 Vu, virtual universe, is a 3D engine that accelerates the creation of 3D applications.
 Vu can be used for creating computer games, 3D scientific research visualization platforms,
@@ -23,8 +22,7 @@ Vu strengths and design are based on Go - a modern general purpose programming l
 * Excellent core library, build, testing, and profiling support.
 * A keen focus on programmer productivity that includes blazing compile times.
 
-<a name="problem" />
-## What Problem Does Vu Solve?
+## What Problem Does Vu Solve?  <a name="problem" />
 
 There was no agile small-team 3D engine based on a modern programming language.
 There are plenty of large, capable, and fully featured 3D engines,
@@ -42,8 +40,7 @@ Vu directly addressed this problem.
 * Vu provides small working examples to explore each 3D programming concept:
   audio, rendering, physics, loading assets, devices, scene graphs, lighting, shaders, etc..
 
-<a name="principles" />
-## Design Principles
+## Design Principles <a name="principles" />
 
 By design Vu is small, in total less than 25,000 lines of code, and partitioned into recognizable
 areas like asset loading, OS integration, physics, etc. The idea is that a tiny
@@ -64,8 +61,7 @@ For example, there is no 3D asset editor. A working application is used as an
 editor replacement. Programmers create a working application with stub 3D assets.
 Artists and modellers then polish and finish the application by replacing the stub assets.
 
-<a name="background" />
-## Background
+## Background <a name="background" />
 
 Vu originated from the desire to create 3D applications using the Go language.
 Started in 2012 when Go version 1 became available, the engine and an example

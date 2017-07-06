@@ -1,11 +1,10 @@
-1. <a href="#overview">Design Overview</a>
-2. <a href="#aspects">Design Aspects</a>
-  * <a href="#concurrency">Concurrency</a>
-  * <a href="#entities">Entity Component System</a>
-  * <a href="#scenes">Scenes</a>
+1. [Design Overview](#overview)
+2. [Design Aspects](#aspects)
+  * [Concurrency](#concurrency)
+  * [Entity Component System](#entities)
+  * [Scenes](#scenes)
 
-<a name="overview" />
-## Design Overview
+## Design Overview <a name="overview" />
 
 The design overview is intended as a roadmap, identifying the major
 pieces of functionality and how they relate to one another.
@@ -22,14 +21,12 @@ From top to bottom:
   They are not used by the core engine packages.
 * The engine interacts with the user through a platform dependent OS.
 
-<a name="aspects" />
-## Design Aspects
+## Design Aspects <a name="aspects" />
 
 Some engine design aspects affect multiple files within the core vu package.
 The following sections provide some pointers of where to look when dealing with these other design aspects.
 
-<a name="concurrency" />
-#### Concurrency
+#### Concurrency <a name="concurrency" />
 
 Vu concurrency attempts to follow the Go best practice
 of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
@@ -38,8 +35,7 @@ There are 3 goroutines that pass ownership of data over channels:
 * engine <tt>eng.go</tt>. Application facing state updater. All application visible API methods are handled here.
 * loader <tt>loader.go</tt>. Disk based asset importer used to transform file assets into memory resident data.
 
-<a name="entities" />
-#### Entity Component System
+#### Entity Component System <a name="entities" />
 
 Vu internally groups application created instances for easier processing.
 For example, physics bodies are grouped so they can be processed by the physics simulation each update.
@@ -49,8 +45,7 @@ The Vu entity component system is centered in the following two classes:
                   Internally it calls <tt>eng</tt> to group the instances.
 * <tt>eng.go</tt> Groups different application instances for easier processing.
 
-<a name="scenes" />
-#### Scenes
+#### Scenes <a name="scenes" />
 
 A scene is the engines intermediate view of application created instances
 that have been associated with loaded assets.
