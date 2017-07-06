@@ -1,8 +1,8 @@
 1. [Design Overview](#overview)
 2. [Design Aspects](#aspects)
-  * [Concurrency](#concurrency)
-  * [Entity Component System](#entities)
-  * [Scenes](#scenes)
+   * [Concurrency](#concurrency)
+   * [Entity Component System](#entities)
+   * [Scenes](#scenes)
 
 ## Design Overview <a name="overview" />
 
