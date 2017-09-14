@@ -8,11 +8,10 @@
 
 Go get the vu engine and run the examples as per the project README.
 After that it depends on what you want to do. Some examples only use
-subpackages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>.
+sub-packages like <tt>vu/device</tt> and <tt>vu/render/gl</tt>.
 Most examples use the <tt>vu</tt> engine package and startup like.
 ``` go
-app := &app{}
-vu.New(app, "App Title", 400, 100, 800, 600)
+vu.Run(&app{})
 ```
 and run within the <tt>vu.App</tt> interface engine callbacks:
 ``` go
@@ -30,7 +29,11 @@ In general the first rule of creating a 3D engine is: "don't create a 3D engine"
 However, in the case of Vu, why is explained by the addictive
 simplicity and productivity of the Go language: nicely commented on in
 ["F*ck you golang" by Roberto Zanotto](http://grokbase.com/t/gg/golang-nuts/157qh4h4wx/go-nuts-f-ck-you-golang).
-Flee now to an engine with legacy language support while you still can.
+
+For small 3D applications, often with minimal assets, I find I am more productive
+with a small technology stack, mainly Go in this case, and a simple command line
+edit-build-run work cycle. Vu was created to meet that need until something better
+comes along.
 
 ## What about garbage collection?  <a name='garbageCollection'/>
 
@@ -47,7 +50,7 @@ Enough for small applications. Internal optimization is overshadowed by applicat
 and device specific needs related to the number of draw-calls and verticies.
 For example mobile applications likely want to deal with hundreds of objects
 and thousands of verticies rather than thousands of objects, and tens-of-thousands
-verticies that a desktop can handle.
+vertices that a desktop can handle.
 Minimizing optimization specific code is part of keeping the Vu code base maintainable.
 
 Additionally there is a cunning plan to take advantage of rapid hardware performance
