@@ -24,35 +24,43 @@ From top to bottom:
 ## Design Aspects <a name="aspects" />
 
 Some engine design aspects affect multiple files within the core vu package.
-The following sections provide some pointers of where to look when dealing with these other design aspects.
+The following sections provide some pointers of where to look when dealing with
+these other design aspects.
 
 #### Concurrency <a name="concurrency" />
 
 Vu concurrency attempts to follow the Go best practice
 of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
-There are 3 goroutines that pass ownership of data over channels:
-* machine <tt>vu.go</tt>. Device facing main thread that handles all OS/GPU interaction.
-* engine <tt>eng.go</tt>. Application facing state updater. All application visible API methods are handled here.
-* loader <tt>loader.go</tt>. Disk based asset importer used to transform file assets into memory resident data.
+There is one main thread and 2 goroutines that pass ownership of data
+over channels:
+* <tt>eng.go</tt>. Device facing main thread that handles all OS/GPU interaction.
+* <tt>app.go</tt>. Application facing state updater. All application
+                   visible API methods are handled here.
+* <tt>loader.go</tt>. Disk based asset importer used to transform file
+                      assets into memory resident data.
 
 #### Entity Component System <a name="entities" />
 
 Vu internally groups application created instances for easier processing.
-For example, physics bodies are grouped so they can be processed by the physics simulation each update.
-The Vu entity component system is centered in the following two classes:
-* <tt>pov.go</tt> Application facing API allowing the creation of engine instances
-                  like models, physics bodies, lights, etc.
-                  Internally it calls <tt>eng</tt> to group the instances.
-* <tt>eng.go</tt> Groups different application instances for easier processing.
+For example, physics bodies are grouped so they can be processed by the physics
+simulation each update. The Vu entity component system is centered in the
+following two classes:
+* <tt>app.go</tt> Application facing API and overall entity component manager.
+                  Each component has its own specific manager.
+* <tt>ent.go</tt> Base entity class.
 
 #### Scenes <a name="scenes" />
 
 A scene is the engines intermediate view of application created instances
 that have been associated with loaded assets.
-Processing a scene involves transforming scene data so it can be easily managed by video and audio devices.
+Processing a scene involves transforming scene data so it can be easily
+managed by video and audio devices.
 The scene graph (transform hierarchy) and scene manager can be found in:
-* <tt>eng.go</tt> High level control of the timing loop that determines when to call Application update
-                  and when to render. Holds the root of the transform hierarchy.
-* <tt>pov.go</tt> Transform hierarchy nodes created by the Application. The hierarchy can be traversed
-                  to position 3D objects in world space.
-* <tt>frame.go</tt> Scene and frame manager responsible for turning application created instances into render system draw calls.
+* <tt>eng.go</tt> High level control of the timing loop that determines when to
+                  call Application update and when to render. Holds the root of
+                  the transform hierarchy.
+* <tt>pov.go</tt> Transform hierarchy nodes created by the Application. The
+                   hierarchy can be traversed to position 3D objects in
+                   world space.
+* <tt>scene.go</tt> Scene and frame manager responsible for turning application
+                    created instances into render system draw calls.
