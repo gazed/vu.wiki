@@ -34,10 +34,12 @@ Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the
 Create and Update methods on the Eng and Pov instances.
 
+## bb.go <a name='bb'/>
+
 [![eg/bb.go](images/bb.png)](https://github.com/gazed/vu/blob/master/eg/bb.go)
-[eg/bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go)
 Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
 are 2D images that always face the viewer so that they appear 3D.
+<img align="right" src="images/bb.png">
 
 [![eg/lt.go](images/lt.png)](https://github.com/gazed/vu/blob/master/eg/lt.go)
 [eg/lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go)
@@ -53,10 +55,11 @@ This also shows model culling based on distance to camera.
 [eg/hx.go](https://github.com/gazed/vu/blob/master/eg/hx.go)
 Demonstrates potential handling for 2D hex grid based games.
 
+## sg.go <a name='sg'/>
+
+[eg/sg.go](https://github.com/gazed/vu/blob/master/eg/sg.go) demonstrates the
+engine scene graph. Rotating or moving a parent object affects the child objects.
 [![eg/sg.go](images/sg.png)](https://github.com/gazed/vu/blob/master/eg/sg.go)
-[eg/sg.go](https://github.com/gazed/vu/blob/master/eg/sg.go)
-Demonstrates the engine scene graph. Rotating or moving a parent object affects
-the child objects.
 
 [![eg/cr.go](images/cr.png)](https://github.com/gazed/vu/blob/master/eg/cr.go)
 [eg/cr.go](https://github.com/gazed/vu/blob/master/eg/cr.go)

@@ -8,14 +8,14 @@
 
 The design overview is intended as a roadmap, identifying the major
 pieces of functionality and how they relate to one another.
-Package specifics are documented using godoc.
+Refer to the godoc for package specifics.
 
 [[images/design-overview.png]]
 
 From top to bottom:
 * The 3D app is for you to create.
-  Look at the <tt>vu/eg</tt> package for examples of small apps.
-* Core packages are used and wrapped by the <tt>vu</tt> engine package which adds
+  Look at the `vu/eg` package for examples of small apps.
+* Core packages are used and wrapped by the `vu` engine package which adds
   value and presents a unified API.
 * Utility packages are optional support packages for 3D applications.
   They are not used by the core engine packages.
@@ -23,7 +23,7 @@ From top to bottom:
 
 ## Design Aspects <a name="aspects" />
 
-Some engine design aspects affect multiple files within the core vu package.
+Some engine design aspects affect multiple files within the core `vu` package.
 The following sections provide some pointers of where to look when dealing with
 these other design aspects.
 
@@ -33,11 +33,11 @@ Vu concurrency attempts to follow the Go best practice
 of ["share memory by communicating"](https://blog.golang.org/share-memory-by-communicating).
 There is one main thread and 2 goroutines that pass ownership of data
 over channels:
-* <tt>eng.go</tt>. Device facing main thread that handles all OS/GPU interaction.
-* <tt>app.go</tt>. Application facing state updater. All application
-                   visible API methods are handled here.
-* <tt>loader.go</tt>. Disk based asset importer used to transform file
-                      assets into memory resident data.
+* `eng.go` Device facing main thread that handles all OS/GPU interaction.
+* `app.go` Application facing state updater goroutine. All application
+           visible API methods are handled here.
+* `loader.go` Disk based asset importer goroutine. Transform file
+              assets into memory resident data.
 
 #### Entity Component System <a name="entities" />
 
@@ -45,22 +45,24 @@ Vu internally groups application created instances for easier processing.
 For example, physics bodies are grouped so they can be processed by the physics
 simulation each update. The Vu entity component system is centered in the
 following two classes:
-* <tt>app.go</tt> Application facing API and overall entity component manager.
-                  Each component has its own specific manager.
-* <tt>ent.go</tt> Base entity class.
+* `app.go` Application facing API and overall entity component manager.
+           Each component has its own specific manager.
+* `ent.go` Base entity class.
+
+While entity component design can be used for optimization, the main goal
+of it within Vu is to help with code composition and maintainability.
 
 #### Scenes <a name="scenes" />
 
 A scene is the engines intermediate view of application created instances
-that have been associated with loaded assets.
-Processing a scene involves transforming scene data so it can be easily
-managed by video and audio devices.
+that have been associated with loaded assets. Processing a scene involves
+transforming scene data so it can be easily managed by video and audio devices.
 The scene graph (transform hierarchy) and scene manager can be found in:
-* <tt>eng.go</tt> High level control of the timing loop that determines when to
-                  call Application update and when to render. Holds the root of
-                  the transform hierarchy.
-* <tt>pov.go</tt> Transform hierarchy nodes created by the Application. The
-                   hierarchy can be traversed to position 3D objects in
-                   world space.
-* <tt>scene.go</tt> Scene and frame manager responsible for turning application
-                    created instances into render system draw calls.
+* `eng.go` High level control of the timing loop that determines when to
+           call Application update and when to render. Holds the root of
+           the transform hierarchy.
+* `pov.go` Transform hierarchy nodes created by the Application. The
+           hierarchy can be traversed to position 3D objects in
+           world space.
+* `scene.go` Scene and frame manager responsible for turning application
+             created instances into render system draw calls.

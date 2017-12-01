@@ -61,6 +61,16 @@ For example, there is no 3D asset editor. A working application is used as an
 editor replacement. Programmers create a working application with stub 3D assets.
 Artists and modellers then polish and finish the application by replacing the stub assets.
 
+## This Manual <a name="manual" />
+
+This manual provides introductions to areas that in themselves can provide
+a careers worth of study and work. Each subsection within the Create portion of
+the manual would benefit by copiuous amounts of additional search engine
+based study.
+
+For the most part the manual tries to be brief and has links to engine
+examples for further study and hands on learning.
+
 ## Background <a name="background" />
 
 Vu originated from the desire to create 3D applications using the Go language.

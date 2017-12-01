@@ -1,0 +1,71 @@
+1. [Animations](#interp)
+1. [Animated Models](#bones)
+
+## Animations <a name="interp" />
+
+Any model can appear to be animated by changing its properties,
+position, orientation, and scale, over time.
+Each time the engine calls Update the animation advances by some amount.
+For example rather than instantly moving a model from one spot to another
+in a single update, gradually move the model over a number of updates.
+
+Animations of 3D models can be done within a 3D application.
+Animations work with some form of interpolation, the simplest being linear
+interpolation. For example:
+```go
+// animate the 2D position.
+func (a *moveFocus) animate() (done bool) {
+    lint := float64(a.tick) / float64(a.maxTicks) // linear interpolation 0->1.
+
+    // interpolate position.
+    rx := a.x0 + (a.x1-a.x0)*lint // x position linear interpolation.
+    ry := a.y0 + (a.y1-a.y0)*lint // y position linear interpolation.
+    a.focus.SetAt(rx, ry, a.z)    // The object being moved.
+
+    // check if animation is finished.
+    a.tick++
+    if a.tick > a.maxTicks && a.onEnd != nil {
+        a.onEnd() // run any cleanup functions.
+    }
+    return a.tick > a.maxTicks
+}
+```
+
+The above code is part of an animation class that is called once to set
+some variables, and then called each update until it finishes.
+
+## Animated Models <a name="bones" />
+
+Animated models changes the position of a models verticies from one pose to another. 
+It is possible to have multiple animations for a single model. These can be used to 
+make a 3D avatar appear to running or jumping.
+
+Animated models are created in the vu engine using
+the [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor) method.
+`MakeActor` is a helper method that associates a animation capable shader
+with the model and animation assets.
+For example:
+
+```
+    scene := eng.AddScene()
+    pov := scene.AddPart()
+    pov.MakeActor("anim", "runner")
+```
+Associates the `anim` shader from [`shader.go`]()
+with the animation data available from `models/runner.iqm` and the model
+texture from `models/runner0.png`.
+
+An animated model requires the following:
+
+* Model data plus animation data created using a 3rd party tool like Blender.
+* A shader that understands animation data. See the `anim` shader
+  in [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+* Vu engine methods to control animations.
+  * [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor)
+  * [Animate](https://godoc.org/github.com/gazed/vu#Ent.Animate)
+  * [Action](https://godoc.org/github.com/gazed/vu#Ent.Action)
+  * [Actions](https://godoc.org/github.com/gazed/vu#Ent.Actions)
+  * [Pose](https://godoc.org/github.com/gazed/vu#Ent.Pose)
+
+See the [Animated Models vu/ma.go](Examples#ma) example.
+![eg/ma.go](images/ma.png)]
