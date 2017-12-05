@@ -12,11 +12,14 @@ Base engine examples do not use the top level vu engine package, relying
 directly on the render and device packages. They are used to test the base
 packages and ensure usefulness independent from the main engine vu package.
 
-**Triangle** [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go). <a name='tr'/>
+## [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
+
+**Triangle** 
+<img align="right" src="images/tr.png">
 Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate,
 populate, and bind vertex buffers as well as shader programs. Demonstrates
 rotation using quaternions. A form of "hello world" for 3D programs.
-<img align="right" src="images/tr.png">
+
 
 **Shader Fire** [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go). <a name='sf'/>
 demonstrates shader only rendering using a shader that was once available
