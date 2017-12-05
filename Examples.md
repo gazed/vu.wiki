@@ -16,7 +16,7 @@ packages and ensure usefulness independent from the main engine vu package.
 
 ### Triangle: [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
 
-<img align="right" src="images/tr.png" />
+<img align="right" src="images/tr.png height=100 width= 100" />
 Triangle renders a spinning coloured triangle using OpenGL. Demonstrates
 how to allocate, populate, and bind vertex buffers as well as shader programs.
 Demonstrates rotation using quaternions. A form of "hello world" for 3D programs.
