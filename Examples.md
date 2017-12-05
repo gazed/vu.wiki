@@ -12,7 +12,7 @@ Base engine examples do not use the top level vu engine package, relying
 directly on the render and device packages. They are used to test the base
 packages and ensure usefulness independent from the main engine vu package.
 
-## [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
+# [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
 
 **Triangle** 
 <img align="right" src="images/tr.png">
@@ -20,17 +20,19 @@ Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate,
 populate, and bind vertex buffers as well as shader programs. Demonstrates
 rotation using quaternions. A form of "hello world" for 3D programs.
 
-## [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
+# [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
 
 **Shader Fire** 
 <img align="right" src="images/sf.png">
 demonstrates shader only rendering using a shader that was once available
 on [https://www.shadertoy.com](https://www.shadertoy.com).
 
-**Ray Trace** [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go). <a name='rt'/>
+# [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go). <a name='rt'/>
+
+**Ray Trace** 
+![rt.go](images/rt.png)
 Included as a reminder of how raytracing, based on a classic example, is very
 different from a normal rendering engine.
-![rt.go](images/rt.png)
 
 ## Engine Examples <a name='vuEngine'/>
 
