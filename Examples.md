@@ -61,11 +61,11 @@ This also shows model culling based on distance to camera.
 
 ![](images/rl.png)
 
-### <a name='hg'></a> Hex Grid [hg.go](https://github.com/gazed/vu/blob/master/eg/hg.go)
+### <a name='hx'></a> Hex Grid [hx.go](https://github.com/gazed/vu/blob/master/eg/hx.go)
 
 Demonstrates potential handling for 2D hex grid based games.
 
-![](images/hg.png)
+![](images/hx.png)
 
 ### <a name='sg'></a> Scene Graph [sg.go](https://github.com/gazed/vu/blob/master/eg/sg.go)
 

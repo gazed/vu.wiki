@@ -112,5 +112,5 @@ One technique is to have a parent PoV as the root of all others so that
 an entire group of child PoV models can be quickly removed from the display.
 This works because culling a PoV also culls all of its children.
 
-An example of this is [Random Level](Examples#rl). As each level
+An example of this is [Random Level](Examples#-random-levels-rlgo). As each level
 is created, all other levels are culled so they no longer appear on the screen.
