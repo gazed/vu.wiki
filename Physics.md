@@ -19,5 +19,5 @@ The vu engine currently supports spheres and boxes and is based on a port
 of (a very small portion of) the [Bullet Physics](http://bulletphysics.org/wordpress/)
 library.
 
-See the [Collision Resolution vu/cr.go](Examples#cr) example.
+See the [Collision Resolution](Examples#cr) example.
 ![eg/cr.go](images/cr.png)]

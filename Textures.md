@@ -14,14 +14,14 @@ the model. Basically each model vertex is assigned a 2D location in the texture
 so that each triangle of 3 verticies gets a portion of the overal texture image.
 
 Texture images for models don't always make sense as a standalone image.
-For example the rat texture in the [vu/ma.go](Examples#ma):
-[[https://github.com/gazed/vu/blob/master/eg/images/rat0.png]]
+For example the rat texture in the [Model Animation](Examples#ma):
+![](images/rat0.png)
 
 ## Billboards <a name='billboards'/>
 
 Billboards are 2D images that always face the viewer, giving the impression
 of a 3D object while being very effecient in 3D resources. For example the
-the spinning orange ball in [vu/bb.go](Examples#bb) uses only 4 verticies
+the spinning orange ball in the [Billboard](Examples#bb) uses only 4 verticies
 while an actual sphere will need 100's of verticies in order to appear round.
 
 Using billboards means using a billboard aware shader with 2D images.

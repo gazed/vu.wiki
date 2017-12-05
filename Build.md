@@ -81,8 +81,8 @@ involved with finding the right compiler and SDK libraries.
 Each time Xcode is updated these paths can be found using:
 
 ```bash
-    xcrun --sdk iphoneos --find clang
-    xcrun --sdk iphoneos --show-sdk-path
+xcrun --sdk iphoneos --find clang
+xcrun --sdk iphoneos --show-sdk-path
 ```
 
 The full build command sets the necessary environment variables as part of
@@ -114,9 +114,9 @@ Production binaries expect to find all assets in a zip file with the name "asset
   to be an absolute path based on the exe location.
 * with a casual build the assets.zip can be tacked onto the end of the binary.
 ```bash
-    cat target/jok target/assets.zip > target/jokWithZip
-    zip -A target/jokWithZip
-    mv jokWithZip jok
+cat target/jok target/assets.zip > target/jokWithZip
+zip -A target/jokWithZip
+mv jokWithZip jok
 ```
 
 Failing to find assets.zip in the above locations, the vu engine asset loader
@@ -124,8 +124,8 @@ looks for the files on disk as per the [assets](Assets) section.
 
 Creating assets.zip is done as follows:
 ```bash
-   cp $HOME/go/src/proj
-   zip target/assets.zip models/* source/* images/* audio/*
+cp $HOME/go/src/proj
+zip target/assets.zip models/* source/* images/* audio/*
 ```
 
 Disclaimer: the command line zip utility used on windows was
@@ -136,6 +136,6 @@ from [Info-Zip](http://www.info-zip.org).
 A build script is handy for running consistency checks on the project code.
 For example:
 ```bash
-    go fmt proj # A catch all for code formatting.
-    golint proj # golint is from https://github.com/golang/lint
+go fmt proj # A catch all for code formatting.
+golint proj # golint is from https://github.com/golang/lint
 ```

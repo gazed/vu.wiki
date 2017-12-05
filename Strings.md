@@ -26,7 +26,7 @@ The string in this case is being displayed as part of a 2D scene and always
 sets the Z position to 0. The other position values are specified in pixels
 and relative to the bottom left corner of the screen.
 
-See the [Billboards vu/bb.go](Examples#bb) example for different types of strings.
+See the [Billboards](Examples#bb) example for different types of strings.
 ![eg/bb.go](images/bb.png)
 
 ## Signed Distance Field <a name='sdf'/>
@@ -37,6 +37,5 @@ font bit-mapped images to mitigate the effects of pixelization when 3D fonts are
 viewed from close distances.
 
 The difference from regular fonts are:
-
 * Use a a SDF aware shader: ie: `sdf` in [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 * Create corresponding SDF bitmapped font images.

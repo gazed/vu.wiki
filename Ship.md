@@ -6,14 +6,13 @@ described in the [Build](Build) section, and then giving a copy of the
 executable to a friend.
 
 Overall the final packaging and shipping of a 3D application is the responsiblity
-of each client app - part of the client code base. Some OS/Device specfics
+of each client app - part of the client code base. Some OS/Device specifics
 are detailed in the followng sub-sections.
 
 ## Website  <a name='website'/>
 
 If you wish to create a website for your 3D application then you
 will be responsible for knowing about, and possibly doing the following:
-
 * Registering a domain name for your 3D application.
 * Creating the HTML, CSS, and maybe Javascript for your website.
 * Possibly adding a 3rd party service to handling downloads of your app.
@@ -26,10 +25,9 @@ will be responsible for knowing about, and possibly doing the following:
 App Stores provide an web page for your 3D app. App stores also handle
 app downloads, and payment processing. The vu engine has been used to
 create and ship 3D Applications to the following stores:
-
 * The iOS App Store
 * The Mac App Store
 * The Windows 10 Store
 
-See [Jewel of Kings](jewelofkings.com), a recent vu engine based game
+See [Jewel of Kings](http://www.jewelofkings.com), a recent vu engine based game
 that ships to all of the above online stores.

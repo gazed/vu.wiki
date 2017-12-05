@@ -24,13 +24,13 @@ There is one [Camera](https://godoc.org/github.com/gazed/vu#Camera) for each
 scene. Cameras for 3D scenes are positioned and rotated independently from PoVs.
 
 Achieving smooth and intuitive camera movement, often in response to user input,
-is one of the (your) challanges for 3D application programming.
+is one of your challenges for 3D application programming.
 
 ## 3D Scenes  <a name='3D'/>
 
 A 3D scene groups 3D models with a 3D perspective camera.
 
-```
+```go
     scene := eng.AddScene()   // Scenes are 3D by default.
     scene.Cam().SetClip(0.1, 100).SetFov(60).SetAt(0, 10, 25)
 ```
@@ -48,7 +48,7 @@ to move. Camera rotations a camera is handled in the same manner.
 A 2D scene groups 2D or 3D models with an orthographic camera.
 A 2D scene does not have depth. A common use for a 2D scene is to overlay
 information on top of a 3D scene.
-```
+```go
     ui := eng.AddScene().SetUI() // Note SetUI says this is a 2D scene.
     ui.Cam().SetClip(0, 10)      // 2D scenes only need clip information.
 ```
@@ -56,7 +56,7 @@ information on top of a 3D scene.
 Note that 2D cameras are not positioned. The X and Y values used to position
 objects correspond to screen positions in pixels and are relative to the
 bottom left corner of the screen.
-```
+```go
     banner = bb.ui.AddPart().SetAt(100, 100, 0)
     banner.MakeLabel("txt", font).Typeset("Overlay Text")
 ```

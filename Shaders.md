@@ -27,11 +27,8 @@ from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 These are set using the [MakeModel](https://godoc.org/github.com/gazed/vu#Ent.MakeModel),
 [MakeLabel](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel),
 and [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor) methods.
-
 [SetUniform](https://godoc.org/github.com/gazed/vu#Ent.SetUniform) is used
 to directly set a value for a shader variable.
-
-How to add values for shader attributes in code.
 
 ## GLSL <a name='glsl'/>
 
@@ -81,8 +78,7 @@ void main(void)
 }
 ```
 
-The above shader is used to draw
-the [Triangle eg/tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) example.
+The above shader is used to draw the [Triangle](Examples#tr) example.
 
 ## Uniforms <a name='uniforms'/>
 
@@ -92,20 +88,17 @@ the [MakeModel](https://godoc.org/github.com/gazed/vu#Ent.MakeModel) method.
 `MakeModel` links a shader with 3D asset data. The model and asset data is combined
 in the engine to provide the input parameters expected by a shader.
 Shader input generally takes two forms:
-
 * model specific vertex data, indicated by the `in` keyword. This is vertex related
   data from the 3D model file.
 * variables, called uniforms, set by the engine and the application.
 
 Some shader uniform variables set by the vu engine are:
-
 * `mvpm` for model-view-projection matrix. Multiplication of the `mvm` and `pm` matricies.
 * `mvm ` for model-view matrix. Combination of the model position and camera position.
 * `pm  ` for projection matrix. Camera type, ie: Perspective or Orthographic.
 * `sm  ` shadow map generated texture for model shadows.
 * `dbm ` depth bias matrix used for shadows.
 * `bpos` bone position information for animated models.
-
 * `alpha` model transparency value.
 * `time ` time in seconds since model creation.
 * `l    ` light position. 3 floats.

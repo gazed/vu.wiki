@@ -23,8 +23,9 @@ map information.
 
 See [SetShadows](https://godoc.org/github.com/gazed/vu#Ent.SetShadows)
 
-See the [Shadow Map vu/ps.go](Examples#ps) example.
-![eg/ps.go](images/ps.png)]
+See the [Shadow Map](Examples#sm) example.
+
+![eg/sm.go](images/sm.png)]
 
 ## Render to Texture <a name="portals" />
 
@@ -35,5 +36,6 @@ from a differnt camera and a different scene.
 
 This rendering technique is the essence of the popular Portal game.
 
-See the [Render to Texture vu/tt.go](Examples#tt) example.
+See the [Render to Texture](Examples#tt) example.
+
 ![eg/tt.go](images/tt.png)]

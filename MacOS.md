@@ -32,27 +32,27 @@ Notes:
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
 
 ```bash
-    # create the OSX application bundle directory structure.
-    mkdir target/macos/PROJ.app/Contents/MacOS
-    mkdir target/macos/PROJ.app/Contents/Resources
+# create the OSX application bundle directory structure.
+mkdir target/macos/PROJ.app/Contents/MacOS
+mkdir target/macos/PROJ.app/Contents/Resources
 
-    # create the osx bundle by putting everything in the proper directories.
-    cp macos/Info.plist  target/macos/PROJ.app/Contents/
-    cp target/PROJ       target/macos/PROJ.app/Contents/MacOS/PROJ
-    cp target/assets.zip target/macos/PROJ.app/Contents/Resources/
-    cp macos/PROJ.icns   target/macos/PROJ.app/Contents/Resources/PROJ.icns
+# create the osx bundle by putting everything in the proper directories.
+cp macos/Info.plist  target/macos/PROJ.app/Contents/
+cp target/PROJ       target/macos/PROJ.app/Contents/MacOS/PROJ
+cp target/assets.zip target/macos/PROJ.app/Contents/Resources/
+cp macos/PROJ.icns   target/macos/PROJ.app/Contents/Resources/PROJ.icns
 
-    # Create a signed copy for self distribution.
-    mkdir target/macos/dist
-    cp -r target/macos/PROJ.app target/macos/dist/PROJ.app
-    codesign -fv --entitlements macos/Entitlements.plist -s "Developer ID Application: XXX" target/macos/dist/PROJ.app
-    productbuild --version 1.1 --sign "Developer ID Installer: XXX" --component target/macos/dist/PROJ.app /Applications target/macos/dist/PROJ.pkg
+# Create a signed copy for self distribution.
+mkdir target/macos/dist
+cp -r target/macos/PROJ.app target/macos/dist/PROJ.app
+codesign -fv --entitlements macos/Entitlements.plist -s "Developer ID Application: XXX" target/macos/dist/PROJ.app
+productbuild --version 1.1 --sign "Developer ID Installer: XXX" --component target/macos/dist/PROJ.app /Applications target/macos/dist/PROJ.pkg
 
-    # Create a signed copy for app store submission.
-    mkdir target/macos/app
-    cp -r target/macos/PROJ.app target/macos/app/PROJ.app
-    codesign -fv --entitlements macos/Entitlements.plist -s "3rd Party Mac Developer Application: YYY" target/macos/app/PROJ.app
-    productbuild --version 1.1 --sign "3rd Party Mac Developer Installer: YYY" --component target/macos/app/PROJ.app /Applications target/macos/app/PROJ.pkg
+# Create a signed copy for app store submission.
+mkdir target/macos/app
+cp -r target/macos/PROJ.app target/macos/app/PROJ.app
+codesign -fv --entitlements macos/Entitlements.plist -s "3rd Party Mac Developer Application: YYY" target/macos/app/PROJ.app
+productbuild --version 1.1 --sign "3rd Party Mac Developer Installer: YYY" --component target/macos/app/PROJ.app /Applications target/macos/app/PROJ.pkg
 ```
 
 ## Test <a name="test" />
@@ -61,7 +61,7 @@ Testing on a PC can be done by running the executable.
 
 Checking signing compliance can be dome with:
 ```bash
-    codesign --verify --deep --strict --verbose=2 target/PROJ.app
+codesign --verify --deep --strict --verbose=2 target/PROJ.app
 ```
 
 ## Submit <a name="submit" />

@@ -56,7 +56,6 @@ with the animation data available from `models/runner.iqm` and the model
 texture from `models/runner0.png`.
 
 An animated model requires the following:
-
 * Model data plus animation data created using a 3rd party tool like Blender.
 * A shader that understands animation data. See the `anim` shader
   in [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
@@ -67,5 +66,6 @@ An animated model requires the following:
   * [Actions](https://godoc.org/github.com/gazed/vu#Ent.Actions)
   * [Pose](https://godoc.org/github.com/gazed/vu#Ent.Pose)
 
-See the [Animated Models vu/ma.go](Examples#ma) example.
-![eg/ma.go](images/ma.png)]
+See the [Animated Models](Examples#ma) example.
+
+ ![eg/ma.go](images/ma.png)]
