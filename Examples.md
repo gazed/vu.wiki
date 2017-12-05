@@ -12,28 +12,27 @@ Base engine examples do not use the top level vu engine package, relying
 directly on the render and device packages. They are used to test the base
 packages and ensure usefulness independent from the main engine vu package.
 
-### [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
+### Triangle: [tr.go](https://github.com/gazed/vu/blob/master/eg/tr.go) <a name='tr'/>
 
-**Triangle** renders a spinning coloured triangle using OpenGL. Demonstrates
+Triangle renders a spinning coloured triangle using OpenGL. Demonstrates
 how to allocate, populate, and bind vertex buffers as well as shader programs.
 Demonstrates rotation using quaternions. A form of "hello world" for 3D programs.
 
 <div align="right"><img src="images/tr.png" /></div>
 
-### [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
+### Shader Fire [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
 
-**Shader Fire**
-demonstrates shader only rendering using a shader that was once available
+Demonstrates shader only rendering using a shader that was once available
 on [https://www.shadertoy.com](https://www.shadertoy.com).
 
 <div align="right"><img src="images/sf.png" /></div>
 
-### [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go) <a name='rt'/>
+### Ray Trace [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go) <a name='rt'/>
 
-**Ray Trace** is included as a reminder of how raytracing, based on a classic
+Included as a reminder of how raytracing, based on a classic
 example, is very different from a normal rendering engine.
 
-<p><img align="right" src="images/rt.png"></p>
+<div align="right"><img src="images/rt.png" /></div>
 
 ## Engine Examples <a name='vuEngine'/>
 
@@ -41,17 +40,19 @@ Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the
 Create and Update methods on the Eng and Pov instances.
 
-#### [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go) <a name='bb'/>
+### Billboarding & Banners [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go) <a name='bb'/>
 
-**Billboarding & Banners** demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
+Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
 are 2D images that always face the viewer so that they appear 3D.
-<img src="images/bb.png">
 
-#### [lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go). <a name='lt'/>
+<div align="right"><img src="images/bb.png" /></div>
 
-**Lighting** demonstrates different lighting shaders. Diffuse, Gouraud, Phong, and Normal Map.
+### Lighting [lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go). <a name='lt'/>
+
+Demonstrates different lighting shaders. Diffuse, Gouraud, Phong, and Normal Map.
 Shader code in [shader.go](https://github.com/gazed/vu/blob/master/shader.go)
-<img src="images/lt.png">
+
+<div align="right"><img src="images/lt.png" /></div>
 
 **Random Levels** [rl.go](https://github.com/gazed/vu/blob/master/eg/rl.go). <a name='rl'/>
 Demonstrates a 2D overlay representing a 3D maze based on a 2D generated grid.
