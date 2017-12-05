@@ -18,7 +18,7 @@ packages and ensure usefulness independent from the main engine vu package.
 how to allocate, populate, and bind vertex buffers as well as shader programs.
 Demonstrates rotation using quaternions. A form of "hello world" for 3D programs.
 
-<p><img align="right" src="images/tr.png"></p>
+<div align="right"><img src="images/tr.png" /></div>
 
 ### [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
 
@@ -26,7 +26,7 @@ Demonstrates rotation using quaternions. A form of "hello world" for 3D programs
 demonstrates shader only rendering using a shader that was once available
 on [https://www.shadertoy.com](https://www.shadertoy.com).
 
-<p><img align="right" src="images/sf.png"></p>
+<div align="right"><img src="images/sf.png" /></div>
 
 ### [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go) <a name='rt'/>
 
