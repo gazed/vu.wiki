@@ -26,7 +26,7 @@ on [https://www.shadertoy.com](https://www.shadertoy.com).
 **Ray Trace** [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go). <a name='rt'/>
 Included as a reminder of how raytracing, based on a classic example, is very
 different from a normal rendering engine.
-<img align="right" src="images/rt.png">
+![rt.go](images/rt.png)
 
 ## Engine Examples <a name='vuEngine'/>
 
@@ -34,17 +34,17 @@ Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the
 Create and Update methods on the Eng and Pov instances.
 
-#### [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go). <a name='bb'/>
+#### [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go) <a name='bb'/>
 
 **Billboarding & Banners** demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
 are 2D images that always face the viewer so that they appear 3D.
-<img align="right" src="images/bb.png">
+<img src="images/bb.png">
 
 #### [lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go). <a name='lt'/>
 
 **Lighting** demonstrates different lighting shaders. Diffuse, Gouraud, Phong, and Normal Map.
 Shader code in [shader.go](https://github.com/gazed/vu/blob/master/shader.go)
-<img align="right" src="images/lt.png">
+<img src="images/lt.png">
 
 **Random Levels** [rl.go](https://github.com/gazed/vu/blob/master/eg/rl.go). <a name='rl'/>
 Demonstrates a 2D overlay representing a 3D maze based on a 2D generated grid.
