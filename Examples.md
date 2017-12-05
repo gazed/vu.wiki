@@ -38,7 +38,7 @@ Create and Update methods on the Eng and Pov instances.
 
 Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
 are 2D images that always face the viewer so that they appear 3D.
-<img style="float:right" src="images/bb.png">
+<div style="float:right"><img src="images/bb.png"></div>
 
 [![eg/lt.go](images/lt.png)](https://github.com/gazed/vu/blob/master/eg/lt.go)
 [eg/lt.go](https://github.com/gazed/vu/blob/master/eg/lt.go)
