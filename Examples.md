@@ -20,11 +20,12 @@ Render a spinning coloured triangle using OpenGL. Demonstrates how to allocate,
 populate, and bind vertex buffers as well as shader programs. Demonstrates
 rotation using quaternions. A form of "hello world" for 3D programs.
 
+## [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
 
-**Shader Fire** [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go). <a name='sf'/>
+**Shader Fire** 
+<img align="right" src="images/sf.png">
 demonstrates shader only rendering using a shader that was once available
 on [https://www.shadertoy.com](https://www.shadertoy.com).
-<img align="right" src="images/sf.png">
 
 **Ray Trace** [rt.go](https://github.com/gazed/vu/blob/master/eg/rt.go). <a name='rt'/>
 Included as a reminder of how raytracing, based on a classic example, is very
