@@ -39,7 +39,7 @@ and create the ARM64 binaries needed by the iOS app store.
 
 Windows needs a terminal, gcc, git, and OpenAL.
 One good possiblity for a terminal is the that comes with
-[Git for windows](https://git-scm.com/download/win)
+[Git for windows](https://git-scm.com)
 solving 2 tool dependencies with one download.
 
 Windows also needs a gcc compiler. The one used to develop the engine is

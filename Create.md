@@ -1,6 +1,4 @@
 
-## Create <a name="create" />
-
 Create a 3D program by combining 3D assets with code.
 
 Assets are created by artists, modellers, audio specialists, animators,
@@ -18,13 +16,13 @@ stubs are replaced with the final assets. This is somewhat similar to a
 traditional 3D engine which provide an editor for asset creators to position
 and preview assets in virtual space.
 
-_It would be nice to have a visual editor. It would be nice to have it
- standalone and and somewhat separate from the engine. Existing 3D editors
- are engine specific and output assets in a an engine specific format.
- In any case, a 3D editor is a substantial piece of work. This is especially
- true for Go as writing one would first require a GUI library._
+> _It would be nice to have a visual editor. It would be nice to have it
+>  standalone and and somewhat separate from the engine. Existing 3D editors
+>  are engine specific and output assets in a an engine specific format.
+>  In any case, a 3D editor is a substantial piece of work. This is especially
+>  true for Go as writing one would first require a GUI library._
 
-_Fortunately its just the open source visual editor that is missing.
- Blender is an excellent open source tool for modelling. Likewise Gimp
- for creating art. These are just a few of many open source tools available
- to create 3D assets._
+> _Fortunately its just the open source visual editor that is missing.
+>  Blender is an excellent open source tool for modelling. Likewise Gimp
+>  for creating art. These are just a few of many open source tools available
+>  to create 3D assets._

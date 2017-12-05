@@ -23,11 +23,11 @@ The vu engine looks for assets as files on disk. By convention asset files are
 grouped as follows:
 ```
    $HOME/go/src/(your project) :: Go code (eg: *.go files).
-      |--- audio               :: Audio assets (eg: .wav files).
-      |--- images              :: Image assets (eg: .png files).
-      |--- models              :: Vertex, Material, and Animation assets (eg: .obj files).
-      |--- source              :: Text file assets (eg: .vsf, .fsh shader files).
-```
+      └-- audio                :: Audio assets (eg: .wav files).
+      └-- images               :: Image assets (eg: .png files).
+      └-- models               :: Vertex, Material, and Animation assets (eg: .obj files).
+      └-- source               :: Text file assets (eg: .vsf, .fsh shader files).
+``
 
 Finding assets is handled by `vu/load/locator.go`. It has a map of files extension
 types and the default subdirectory.
@@ -72,8 +72,8 @@ shader programs for [OpenGL](https://www.opengl.org).
 Models use a set of verticies to describe a shape. A vertex is a point in space.
 Three different verticies form a triangle. A complex model is formed from many
 triangles. For example a cube needs 8 verticies, shown below as an the `OBJ`
-file. Note that each "v" is a vertex, which are used in the cubes 12 triangles,
-labelled "f" for faces, 2 triangles for each side of the cube.
+file. Note that each `v` is a vertex, which are used in the cubes 12 triangles,
+labelled `f` for faces, 2 triangles for each side of the cube.
 ```
 o cube
 v  0.5 -0.5 -0.5

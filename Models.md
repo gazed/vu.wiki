@@ -33,11 +33,11 @@ a displayable model.
     floor := bb.scene.AddPart()                         // Create the PoV.
     floor.MakeModel("gouraud", "msh:floor", "mat:gray") // Associate a model.
                       ^          ^   ^        ^   ^
-                      |          |   |        |   └ material asset file name gray.mtl
+                      |          |   |        |   └ material asset file gray.mtl
                       |          |   |        └ tag for material .MTL file.
                       |          |   └ model asset file name floor.obj
                       |          └ tag for static .OBJ file.
-                      └ shader asset files gouraud.vsh, grouraud.fsh from vu/shader.go
+                      └ shader files gouraud.vsh, grouraud.fsh from vu/shader.go
 ```
 
 The most critical asset, and first parameter is the name of the shader.
@@ -100,7 +100,7 @@ A PoV can have child PoVs.
 See [AddPart](https://godoc.org/github.com/gazed/vu#Ent.AddPart)
 Any position or orientation changes apply to all child PoVs.
 
-See the [Scene Graph vu/sg.go](Examples#sg) example for how changing the position and orientation
+See the [Scene Graph](Examples#sg) example for how changing the position and orientation
 of a parent object also affects child objects.
 
 ## Culling <a name="cull" />
@@ -112,5 +112,5 @@ One technique is to have a parent PoV as the root of all others so that
 an entire group of child PoV models can be quickly removed from the display.
 This works because culling a PoV also culls all of its children.
 
-An example of this is [Random Level vu/rl.go](Examples#rl). As each level
+An example of this is [Random Level](Examples#rl). As each level
 is created, all other levels are culled so they no longer appear on the screen.
