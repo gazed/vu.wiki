@@ -34,9 +34,8 @@ Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the
 Create and Update methods on the Eng and Pov instances.
 
-## bb.go <a name='bb'/>
+#### Billboards & Banners [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go) <a name='bb'/>
 
-[![eg/bb.go](images/bb.png)](https://github.com/gazed/vu/blob/master/eg/bb.go)
 Demonstrates rendering strings in 2D and 3D. Also demonstrates billboards which
 are 2D images that always face the viewer so that they appear 3D.
 <img align="right" src="images/bb.png">
