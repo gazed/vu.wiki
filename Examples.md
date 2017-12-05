@@ -17,8 +17,9 @@ packages and ensure usefulness independent from the main engine vu package.
 Triangle renders a spinning coloured triangle using OpenGL. Demonstrates
 how to allocate, populate, and bind vertex buffers as well as shader programs.
 Demonstrates rotation using quaternions. A form of "hello world" for 3D programs.
+<img align="right" src="images/tr.png" />
 
-<div align="right"><img src="images/tr.png" /></div>
+<div align="right"></div>
 
 ### Shader Fire [sf.go](https://github.com/gazed/vu/blob/master/eg/sf.go) <a name='sf'/>
 
