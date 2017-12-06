@@ -1,18 +1,14 @@
-1. [Setup](#setup)
 1. [Install](#install)
    * [MacOS](#macos)
    * [Windows](#windows)
    * [Vu](#vu)
 1. [First Program](#hello)
 
-# Setup <a name="setup" />
-
-Setup the tools and libraries needed to create 3D applications with the vu engine:
-the Go programming languague, developer tools like a complirer, a command line terminal,
-and a text editor. Development assumes 64bit OS's and devices.
-
-Ensure Go and the OS developer tools are installed before installing
-the vu engine.
+Setup details the one-time installation of the tools and libraries needed to
+create 3D applications with the vu engine: primarily the Go programming
+languague, OS specific developer tools like a native compiler, a command line
+terminal, and at least a text editor. Development is currently only for
+64bit OS's and devices.
 
 ## Install <a name="install" />
 
@@ -27,9 +23,9 @@ in ``$HOME\go\src`` is a separate go project.
 ### MacOS <a name="macos"/>
 
 MacOS ships with a default terminal. MacOS needs gcc and git, both of which
-are available in Xcode command line tools. Typing `gcc --version` or `git version`
-from the terminal command line will prompt to install Xcode tools if it is not
-already installed.
+are available in Xcode developer tools. Typing `gcc --version` or `git version`
+from the terminal command line will prompt to install Xcode developer tools
+if it is not already installed.
 
 If you are developing for iOS then you will need the full
 [XCode](https://developer.apple.com/xcode) install in order to cross compile
@@ -40,15 +36,15 @@ and create the ARM64 binaries needed by the iOS app store.
 Windows needs a terminal, gcc, git, and OpenAL.
 One good possiblity for a terminal is the that comes with
 [Git for windows](https://git-scm.com)
-solving 2 tool dependencies with one download.
+solving two tool dependencies with one download.
 
 Windows also needs a gcc compiler. The one used to develop the engine is
 from [http://tdm-gcc.tdragon.net](http://tdm-gcc.tdragon.net)
 and installed at `c:/mingw64`.
 
 Windows also needs to have OpenAL installed and the DLL made available to
-the gcc compiler. Install [OpenAL](http://openal.org/downloads). Also copy the
-64bit `OpenAL32.dll` to `c:/mingw64/x86_64-w64-mingw32/lib/OpenAL32.dll`
+the gcc compiler. Install [OpenAL](http://openal.org/downloads).
+Additionaly copy the 64bit `OpenAL32.dll` to `c:/mingw64/x86_64-w64-mingw32/lib/OpenAL32.dll`
 
 ### Vu <a name="vu" />
 
@@ -56,13 +52,12 @@ Install the vu engine locally. The vu engine is available
 from [github.com/gazed/vu](https://github.com/gazed/vu).
 There are a couple of options to install it.
 
-#### Option 1
+#### Install Option 1
 
 Use `go get` to fetch a local copy of the vu engine code base.
 vu will be installed in `$HOME/go/src/github.com/gazed/vu`
 ```bash
    go get github.com/gazed/vu
-   go install github.com/gazed/vu
 ```
 
 For this option, your vu based projects will have import statements like:
@@ -74,7 +69,7 @@ import (
 ```
 
 The above import statements will also work if vu is vendored by creating
-a copy in each project at:
+a copy in each project:
 ```bash
    $HOME/go/src/(your project)/vendor/github.com/gazed/vu
 ```
@@ -82,7 +77,7 @@ Vendoring allows each of your projects to reference a different copy of the
 vu code base. This ensures that your project will continue to work
 even if the github version of the vu engine is updated.
 
-#### Option 2
+#### Install Option 2
 
 For more serious and long term development treat the vu code as your own
 and place it at the same level as your other go projects.
@@ -102,8 +97,7 @@ import (
 
 #### Run the Vu examples <a name="examples" />
 
-First ensure the OS specific installations are complete.
-See MacOS or Windows below. Then run the `vu/engine` examples.
+Run the `vu/engine` examples to test that the installation is working.
 ```bash
    cd $HOME/go/src/github.com/gazed/vu/eg # (option 1)
    or

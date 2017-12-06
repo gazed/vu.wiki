@@ -38,7 +38,7 @@ example, is very different from a normal rendering engine.
 
 Engine examples take advantage of the main vu package. These examples create and
 register with the vu engine. They then communicate with the engine through the
-Create and Update methods on the Eng and Pov instances.
+Create and Update methods on the Eng and Ent instances.
 
 ### <a name='bb'></a> Billboarding & Banners [bb.go](https://github.com/gazed/vu/blob/master/eg/bb.go)
 

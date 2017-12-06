@@ -8,7 +8,7 @@
 
 The design overview is intended as a roadmap, identifying the major
 pieces of functionality and how they relate to one another.
-Refer to the godoc for package specifics.
+Refer to the [godoc](https://godoc.org/github.com/gazed/vu) for package specifics.
 
 [[images/design-overview.png]]
 

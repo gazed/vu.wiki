@@ -3,13 +3,8 @@
 1. [Submit](#submit)
 
 What follows are the commands needed to create and ship a MacOS Go application.
-
-These are more guidelines than an just copying and pasing the commands below.
-Try each command by hand to ensure it works, adding them to your build script
-as you progress.
-
-Likewise you will need to create the static resources needed
-to package your application. The commands below used the following:
+These are guidelines, not intended for copy-paste. Try each command by hand to
+ensure it works, adding them to your 3D apps build script as you progress.
 
 ## Package <a name="package" />
 
@@ -22,12 +17,11 @@ static resources:
    macos/Info.plist
    macos/PROJ.icns
 ```
-
 Refer to the Apple documentation as to the contents of the above files.
 
 Notes:
 *  You will need an Apple Developer Account (yearly fee) in order
-   to create the necessary provisioning profiles and code signing identities.
+   to create the necessary code signing identities.
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
 
@@ -57,9 +51,8 @@ productbuild --version 1.1 --sign "3rd Party Mac Developer Installer: YYY" --com
 
 ## Test <a name="test" />
 
-Testing on a PC can be done by running the executable.
-
-Checking signing compliance can be dome with:
+Testing on a mac can be done by running the executable.
+Checking signing compliance can be done with:
 ```bash
 codesign --verify --deep --strict --verbose=2 target/PROJ.app
 ```

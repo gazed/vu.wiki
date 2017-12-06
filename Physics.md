@@ -4,8 +4,8 @@ It can be useful to prevent an object representing a virtual avatar from
 walking through a virtual wall.
 
 Physics is optional. It works by associating an extra invisible shape with a
-given model. Like models, a physics object is position by association a physics
-body with a point-of-view (PoV). To be realistic, the physics object is sized
+given model. Like models, a physics object is positioned and orientated by
+associating a physics body with a Part. To be realistic, the physics object is sized
 to be roughly the same as the virtual model.
 ```go
     slab := cr.scene.AddPart().SetScale(50, 50, 50).SetAt(0, -25, 0)

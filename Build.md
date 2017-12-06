@@ -5,6 +5,10 @@
 1. [Assets](#assets)
 1. [Extras](#extras)
 
+Builds refer to the creation of the 3D application executable.
+The executable is later packaged as needed, ie: when shipping to a
+company specific App Store.
+
 ## Building <a name="building" />
 
 Builds with Go can be done with terminal commands. This means a build can be
@@ -13,8 +17,8 @@ avoids having to recompile build script changes.
 
 Builds can be versioned in order to track user feedback and reproduce bug
 reports. This is done by setting a global variable eg: `var version string`
-at build time. The version value can be edited directly in the build script
-or can come from source, eg: the output of `git describe`.
+at build time. The final version value can be edited directly in the build script
+or can come from source control tags, eg: the output of `git describe`.
 
 OS specific code is handled using default `go build` file conventions
 and build constraints. For example the `$HOME/go/src/proj` client project
@@ -22,21 +26,21 @@ could have 3 files each with the same OS specific function. Only the file
 appropriate for the OS/Device is included by `go build`.
 
 ```go
-// os_windows.go
+// file: os_windows.go
 // savedir gives the application directory location for Windows.
 //    win  : C:\Users\[USER]\AppData\Local\Proj\proj.save
 func savedir() string {
     return path.Join(os.Getenv("LOCALAPPDATA"), "Proj")
 }
 
-// os_darwin_amd64.go
+// file: os_darwin_amd64.go
 // savedir gives the application directory location for OSX.
 //    osx   : /Users/[USER]/Library/Application\ Support/Proj/
 func savedir() string {
     return path.Join(os.Getenv("HOME"), "Library/Application Support/Proj/")
 }
 
-// os_darwin_arm64.go
+// file: os_darwin_arm64.go
 // savedir gives the application directory location for IOS.
 //    ios   : /Users/[USER]/Library/Application\ Support/Proj/
 func savedir() string {
@@ -76,18 +80,15 @@ go build -ldflags "-s -X main.version=1.0.0 -H windowsgui" -o target/proj proj
 
 Building a Go executable for IOS involves cross compiling. This means the executable
 needs to run on a ARM64 processor, but is built on a mac that has a AMD64 processor.
-A full download of Xcode provides the necessary ARM64 binaries. The long command below is mainly
-involved with finding the right compiler and SDK libraries.
+A full download of Xcode provides the necessary ARM64 binaries. The long build command
+below is mainly concerned with finding the right compiler and SDK libraries.
 Each time Xcode is updated these paths can be found using:
-
 ```bash
 xcrun --sdk iphoneos --find clang
 xcrun --sdk iphoneos --show-sdk-path
 ```
 
-The full build command sets the necessary environment variables as part of
-the command.
-
+The full build command sets environment variables as part of the command.
 ```bash
 env GOOS=darwin GOARCH=arm64 \\
 CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang \\
@@ -100,13 +101,11 @@ go build -ldflags "-s -w -X main.version=1.0.0" -o target/jok jok
 
 ## Assets <a name="assets" />
 
-Creating and sharing a 3D Go program needs more than running `go build` and
-shipping the resulting program to friends. The extra complication is how to ship 
-the 3D assets so that the program can locate the assets at runtime. This is
-mostly handled by convention. The vu engine looks for the 3D assets
+Creating and sharing a 3D Go program needs to ensure that the 3D assets
+are included as part of the build and that the assets can be located at runtime.
+The vu engine handled this by convention, looking for the 3D assets
 in the following places:
 
-Production binaries expect to find all assets in a zip file with the name "assets.zip".
 
 * iOS expects to find assets.zip in the same directory as the executuable.
 * macOS expects to find assets.zip in the `../Resources/assets.zip`
@@ -118,11 +117,12 @@ cat target/jok target/assets.zip > target/jokWithZip
 zip -A target/jokWithZip
 mv jokWithZip jok
 ```
+Note that production binaries expect to find all assets in a zip file with
+the name `assets.zip`. Failing to find `assets.zip` in the above locations,
+the vu engine asset loader looks for the files on disk as per
+the [assets](Assets) section.
 
-Failing to find assets.zip in the above locations, the vu engine asset loader
-looks for the files on disk as per the [assets](Assets) section.
-
-Creating assets.zip is done as follows:
+Creating `assets.zip` is done as follows:
 ```bash
 cp $HOME/go/src/proj
 zip target/assets.zip models/* source/* images/* audio/*

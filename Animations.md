@@ -1,15 +1,15 @@
-1. [Animations](#interp)
 1. [Animated Models](#bones)
 
-## Animations <a name="interp" />
+Animations are used to gradually illustrate changes to a model over a number
+of updates rather than, for example, instantly moving a model from one spot
+to another in a single update.
 
-Any model can appear to be animated by changing its properties,
-position, orientation, and scale, over time.
-Each time the engine calls Update the animation advances by some amount.
-For example rather than instantly moving a model from one spot to another
-in a single update, gradually move the model over a number of updates.
+Any model can appear to be animated by changing its properties, position,
+orientation, and scale, over time. Each time the engine
+calls [`App.Update`](https://godoc.org/github.com/gazed/vu#App) the animation
+advances by some amount.
 
-Animations of 3D models can be done within a 3D application.
+Animations of 3D models can be done within your 3D application.
 Animations work with some form of interpolation, the simplest being linear
 interpolation. For example:
 ```go
@@ -17,20 +17,16 @@ interpolation. For example:
 func (a *moveFocus) animate() (done bool) {
     lint := float64(a.tick) / float64(a.maxTicks) // linear interpolation 0->1.
 
-    // interpolate position.
+    // Interpolate position.
     rx := a.x0 + (a.x1-a.x0)*lint // x position linear interpolation.
     ry := a.y0 + (a.y1-a.y0)*lint // y position linear interpolation.
     a.focus.SetAt(rx, ry, a.z)    // The object being moved.
 
-    // check if animation is finished.
+    // Return true if animation is finished.
     a.tick++
-    if a.tick > a.maxTicks && a.onEnd != nil {
-        a.onEnd() // run any cleanup functions.
-    }
     return a.tick > a.maxTicks
 }
 ```
-
 The above code is part of an animation class that is called once to set
 some variables, and then called each update until it finishes.
 
@@ -48,23 +44,23 @@ For example:
 
 ```
     scene := eng.AddScene()
-    pov := scene.AddPart()
-    pov.MakeActor("anim", "runner")
+    part := scene.AddPart()
+    part.MakeActor("anim", "runner")
 ```
-Associates the `anim` shader from [`shader.go`]()
+Associates the `anim` shader from [`shader.go`](https://github.com/gazed/vu/blob/master/shader.go)
 with the animation data available from `models/runner.iqm` and the model
 texture from `models/runner0.png`.
 
 An animated model requires the following:
-* Model data plus animation data created using a 3rd party tool like Blender.
+* Model data plus animation data created using a 3rd party tool like [Blender](https://www.blender.org).
 * A shader that understands animation data. See the `anim` shader
   in [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
-* Vu engine methods to control animations.
-  * [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor)
-  * [Animate](https://godoc.org/github.com/gazed/vu#Ent.Animate)
-  * [Action](https://godoc.org/github.com/gazed/vu#Ent.Action)
-  * [Actions](https://godoc.org/github.com/gazed/vu#Ent.Actions)
-  * [Pose](https://godoc.org/github.com/gazed/vu#Ent.Pose)
+* Vu engine methods to create and control animations:
+  [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor)
+  [Animate](https://godoc.org/github.com/gazed/vu#Ent.Animate)
+  [Action](https://godoc.org/github.com/gazed/vu#Ent.Action)
+  [Actions](https://godoc.org/github.com/gazed/vu#Ent.Actions)
+  [Pose](https://godoc.org/github.com/gazed/vu#Ent.Pose)
 
 See the [Animated Models](Examples#ma) example.
 

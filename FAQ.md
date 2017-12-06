@@ -28,9 +28,13 @@ func (a *app) Update(eng vu.Eng, in *vu.Input, s *vu.State) {
 In general the first rule of creating a 3D engine is: "don't create a 3D engine".
 However, in the case of Vu, why is explained by the addictive
 simplicity and productivity of the Go language. For small 3D applications,
-often with minimal assets, I find I am more productive with a small technology
-stack, mainly Go in this case, and a simple command line edit-build-run work
-cycle. Vu was created to meet that need until something better comes along.
+often with minimal assets, a small technology stack can be more productive.
+The Vu engine, based on Go and a simple command line edit-build-run work
+cycle, meets the need for a small productive tech stack until something better,
+even simpler, comes along.
+
+The Vu engine, started when Go 1.0 was released, also had a goal of determining
+whether or not Go was suitable for 3D application development? The answer is yes.
 
 ## What about garbage collection?  <a name='garbageCollection'/>
 

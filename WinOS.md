@@ -2,9 +2,9 @@
 1. [Test](#test)
 1. [Submit](#submit)
 
-Shipping to the Windows App Store requires that you sign up as a Windows
-Developer and create the Store application. It also requires you to build
-and test on a Windows 10 device.
+Shipping to the Windows App Store requires that you are register as a Windows
+Developer in order to create the Store application placeholder and upload
+your binary. It also requires you to build and test on a Windows 10 device.
 
 ## Package <a name="package" />
 
@@ -21,7 +21,6 @@ The commands below refer to the following static resources:
    win/icon150x150.png
    win/icon44x44.png
 ```
-
 Refer to the Windows Developer documentation as to the contents of these files.
 
 Notes:
@@ -54,12 +53,11 @@ cp win/icon44x44.png target/PROJ.bundle/
 makeappx pack -d target/PROJ.bundle -p target/PROJ.appx
 
 # Build a separate exe that will work outside the store.
-# Combine the exe and the assets. Need to redirect output for cat to work.
+# by combining the exe and the assets.
 cat target/PROJ target/assets.zip > target/PROJZ
 zip -A target/PROJZ
 mv target/PROJZ target/PROJ.exe
 ```
-
 Disclaimer: the above command line zip utility used on windows was
 from [Info-Zip](http://www.info-zip.org).
 

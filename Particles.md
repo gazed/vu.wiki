@@ -8,15 +8,13 @@ Particles currently use the geometry portion of the rendering pipeline to expand
 each vertex to quad which can be textured.
 The texture can be a texture atlas.
 
-There is limited vu engine support. Limited to single vertex particles that are
-expanded in the geometry stage.
-
 See the [Particles](Examples#ps) example.
 
 ![eg/ps.go](images/ps.png)]
 
-> _So much more can be done here. There are marvelous particle effects
->  in many games._
+> _Vu engine support is limited to single vertex particles that are
+> expanded in the geometry stage. There is much more to be done here
+> to support the marvelous particle effects in many games._
 
 ## CPU Particles <a name="cpu" />
 
@@ -25,6 +23,6 @@ adds, deletes, and moves particles as necessary to achieve the desired affect.
 
 ## GPU Particles <a name="gpu" />
 
-GPU particles are controlled almost entirely within the shader code.
-The shader can still expect resources, like verticies, to be created
+GPU particles are controlled from within the shader code.
+The shader still expects resources, like verticies, to be created
 by the application.

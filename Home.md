@@ -4,6 +4,7 @@
 1. [What Problem Does Vu Solve?](#problem)
 1. [Design Principles](#principles)
 1. [Background](#background)
+1. [The Manual](#manual)
 
 ## Vu <a name="intro" />
 
@@ -13,9 +14,13 @@ and as a base for teaching and learning 3D programming.
 
 Vu is intended for high velocity delivery of small 3D applications by individuals
 or small teams of developers.
-* **Fast setup**. Setting up the development environment can be as easy as installing Go and an OS specific compiler.
-* **Minimal dependencies**. Everything is included to minimize dependencies and avoid transitive dependency issues. There is a math library, physics simulation, OS device layer, rendering, asset loading, etc.
-* **Easy to extend**. Vu is intended to be copied locally and modified to handle application specific needs.
+* **Fast setup**. Setting up the development environment can be as easy as installing
+  Go and an OS specific compiler.
+* **Minimal dependencies**. Everything is included to minimize dependencies and
+  avoid transitive dependency issues. There is a math library, physics simulation,
+  OS device layer, rendering, asset loading, etc.
+* **Easy to extend**. Vu is intended to be copied locally and modified to handle
+  application specific needs.
 
 Vu strengths and design are based on Go - a modern general purpose programming language that provides:
 * Excellent concurrency support.
@@ -61,16 +66,6 @@ For example, there is no 3D asset editor. A working application is used as an
 editor replacement. Programmers create a working application with stub 3D assets.
 Artists and modellers then polish and finish the application by replacing the stub assets.
 
-## This Manual <a name="manual" />
-
-This manual provides introductions to areas that in themselves can provide
-a careers worth of study and work. Each subsection within the Create portion of
-the manual would benefit by copiuous amounts of additional search engine
-based study.
-
-For the most part the manual tries to be brief and has links to engine
-examples for further study and hands on learning.
-
 ## Background <a name="background" />
 
 Vu originated from the desire to create 3D applications using the Go language.
@@ -87,3 +82,13 @@ The code base has additional links to background information and future possibil
 
 Anything worthwhile in Vu can be attributed directly to this wealth of online support.
 Any problems in Vu are purely the responsibility of the author.
+
+## The Manual <a name="manual" />
+
+The intent of the wiki is to provide introductions to 3D programming subject
+matter areas with respect to the Vu engine. Each subject area, like Physics,
+Shaders, or shipping to an App Store, will need to be supplemented
+with copiuous amounts of general background search engine based study.
+
+For the most part, the manual attempts to be brief and provide links
+to engine examples for further study.

@@ -27,7 +27,6 @@ static resources:
    ios/dev.mobileprovision
    ios/dist.mobileprovision
 ```
-
 Refer to the Apple documentation as to the contents of the above files.
 
 Notes:
@@ -74,7 +73,7 @@ codesign -f --sign "iPhone Developer: XXX" --entitlements ios/entitlements.plist
 cp -r target/ios/PROJ.app target/ios/PROJ.pkg/Payload
 cp ios/dist.mobileprovision target/ios/PROJ.pkg/Payload/PROJ.app/embedded.mobileprovision
 codesign -vvv -f --sign "iPhone Distribution: YYY" --entitlements ios/entitlements-dist.plist --preserve-metadata=identifier,flags target/ios/PROJ.pkg/Payload/PROJ.app
-# ditto instead of zip to produce an ipa recognized by the file command.
+# ditto instead of zip to produce an ipa binary recognized by the file command.
 ditto -V -c -k --norsrc target/ios/PROJ.pkg target/ios/PROJ.ipa
 ```
 

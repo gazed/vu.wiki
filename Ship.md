@@ -1,13 +1,15 @@
 1. [Website](#website)
 1. [App Store](#store)
 
+Overall the final packaging and shipping of a 3D application is your
+responsiblity and is part of your projects code base.
+
 Shipping an application can be as easy as creating a Go executable,
 described in the [Build](Build) section, and then giving a copy of the
 executable to a friend.
 
-Overall the final packaging and shipping of a 3D application is the responsiblity
-of each client app - part of the client code base. Some OS/Device specifics
-are detailed in the followng sub-sections.
+Shipping to multiple people, or selling your application requires
+extra steps.
 
 ## Website  <a name='website'/>
 
@@ -18,7 +20,7 @@ will be responsible for knowing about, and possibly doing the following:
 * Possibly adding a 3rd party service to handling downloads of your app.
 * Possibly adding a 3rd party payment processing service to handle
   credit card payments and tracking purchases of your app.
-* Providing binaries for each supported OS/device platforms.
+* Providing binaries for each supported OS/device platform.
 
 ## App Store <a name='store'/>
 

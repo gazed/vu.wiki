@@ -3,7 +3,12 @@
 1. [Texture Atlas](#atlas)
 1. [Generated Textures](#gentex)
 
-Textures are 2D images used in a number of possible ways within a 3D application.
+Textures are 2D images: art or photos, used in a number of possible ways
+within a 3D application. A 3D application can also prodcedurally generate
+a texture or create a texture by rendering to a texture instead of the screen.
+
+The following sections describe some of the different aspects related to
+textures for 3D applications.
 
 ## Texture Mapping <a name='uv'/>
 
@@ -20,12 +25,11 @@ For example the rat texture in the [Model Animation](Examples#ma):
 ## Billboards <a name='billboards'/>
 
 Billboards are 2D images that always face the viewer, giving the impression
-of a 3D object while being very effecient in 3D resources. For example the
+of a 3D object, while being very effecient in 3D resources. For example the
 the spinning orange ball in the [Billboard](Examples#bb) uses only 4 verticies
 while an actual sphere will need 100's of verticies in order to appear round.
 
 Using billboards means using a billboard aware shader with 2D images.
-
 Particles systems can make use of billboards such that the quad for
 each particle always faces the user.
 
@@ -36,20 +40,17 @@ This allows texture assets to load quicker and it also speeds up rendering
 because the GPU only has to load a single texture for multiple 3D objects.
 A texture atlas is used for bitmapped fonts.
 
-An texture atlas can also be used to group image assets like icons. It is
-far easier to manage 1 asset file with 64 icons than 64 icon asset files.
+A texture atlas can also be used to group image assets like icons. It is
+far easier to manage one asset file with 64 icons than 64 icon asset files.
 
-Code needs to know how to deal with a texture atlas.
-and often need helper methods can be used as follows:
+3D Applications can benefit from utility methods that know how to deal
+with a texture atlas. For example the following snippet associates a given
+icon from the icon atlas for the icon model:
 ```go
-    play := o.root.AddPart()
-    iconFromAtlas(play, iconAtlas, playIcon, iconCols, iconRows)
+    icon := o.root.AddPart()
+    iconFromAtlas(icon, iconAtlas, playIcon, iconCols, iconRows)
 ```
-
-Eventually include the client side helper functions, like the
-following, will be included as part of the vu engine. This will happen as more
-applications are created using vu and common patterns emerge.
-
+The above code is based on the following utility methods:
 ```go
 // iconFromAtlas creates a 2D icon using texture data from a texture atlas.
 // Icons are expected to be square. Indicies start at the top left and move
@@ -82,11 +83,14 @@ func setIconImage(m *vu.Mesh, index, rows, cols int) {
     m.SetData(2, []float32{u, v, u1, v, u, v1, u1, v1})
 }
 ```
+Eventually, client side helper functions, like the above, may be included
+as part of the vu engine. This will happen as more applications are created
+using vu and common patterns emerge.
 
 ## Generated Textures <a name='gentex'/>
 
 Textures can be created on the fly. This is done internally with vu engine
-support for shadows. It can be done to display images generated from other
+support for shadows. It can also be done to display images generated from other
 scenes, ie: [SetTex](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
 
 It can also be done within your 3D application using the

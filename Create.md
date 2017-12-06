@@ -1,8 +1,8 @@
 
-Create a 3D program by combining 3D assets with code.
+Create a 3D program by combining code and 3D assets.
 
 Assets are created by artists, modellers, audio specialists, animators,
-level designers, etc. using specialized 3rd party tools.
+level designers, etc., using specialized 3rd party tools.
 Examples of assets are 3D models, digital art,
 model animation data, digital sounds, music, etc.
 
