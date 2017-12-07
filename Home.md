@@ -3,8 +3,8 @@
 1. [Vu](#intro)
 1. [What Problem Does Vu Solve?](#problem)
 1. [Design Principles](#principles)
+1. [Guidelines](#guidelines)
 1. [Background](#background)
-1. [The Manual](#manual)
 
 ## Vu <a name="intro" />
 
@@ -66,6 +66,17 @@ For example, there is no 3D asset editor. A working application is used as an
 editor replacement. Programmers create a working application with stub 3D assets.
 Artists and modellers then polish and finish the application by replacing the stub assets.
 
+## Guidelines <a name="guidelines" />
+
+The wiki pages are guidelines. The intent of the wiki is to provide brief
+introductions to 3D programming subject matter areas with respect to the Vu engine.
+Each subject area, like Physics, Shaders, or shipping to an App Store, will need
+to be supplemented with copiuous amounts of general background search engine
+based reading.
+
+For the most part, the wiki pages attempt to be brief and provide links
+to engine examples as the starting place for further study.
+
 ## Background <a name="background" />
 
 Vu originated from the desire to create 3D applications using the Go language.
@@ -82,13 +93,3 @@ The code base has additional links to background information and future possibil
 
 Anything worthwhile in Vu can be attributed directly to this wealth of online support.
 Any problems in Vu are purely the responsibility of the author.
-
-## The Manual <a name="manual" />
-
-The intent of the wiki is to provide introductions to 3D programming subject
-matter areas with respect to the Vu engine. Each subject area, like Physics,
-Shaders, or shipping to an App Store, will need to be supplemented
-with copiuous amounts of general background search engine based study.
-
-For the most part, the manual attempts to be brief and provide links
-to engine examples for further study.

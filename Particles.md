@@ -14,12 +14,15 @@ See the [Particles](Examples#ps) example.
 
 > _Vu engine support is limited to single vertex particles that are
 > expanded in the geometry stage. There is much more to be done here
-> to support the marvelous particle effects in many games._
+> to support the marvelous particle effects seen in many games._
 
 ## CPU Particles <a name="cpu" />
 
 CPU particles are created and controlled by the 3D application. Each update
 adds, deletes, and moves particles as necessary to achieve the desired affect.
+For CPU particles the [`SetMover`](https://godoc.org/github.com/gazed/vu#Ent.SetMover)
+method is used to create an engine callback. The callback is responsible for
+manipulating the particle position and lifespans each update.
 
 ## GPU Particles <a name="gpu" />
 

@@ -3,6 +3,7 @@
 1. [Scaling](#scaling)
 1. [Children](#children)
 1. [Culling](#cull)
+1. [Entities](#ent)
 
 Models are sets of verticies, grouped into triangles, that form a 3D shape.
 Model verticies are in local space, meaning relative to the center of
@@ -104,3 +105,41 @@ This works because culling a Part also culls all of its children.
 
 An example of this is [Random Level](Examples#-random-levels-rlgo). As each level
 is created, all other levels are culled so they no longer appear on the screen.
+
+## Entities <a name="ent" />
+
+A model is an entity. A Scene is an entity. Most objects created by the vu
+engine client code are considered entities. An entity is
+an [`Ent`](https://godoc.org/github.com/gazed/vu#Ent) and is used to group
+one or more pieces of client functionality.
+
+It is your responsiblity to track which entities have been created with what
+functional pieces. Methods on an `Ent` will work when the entity has been
+initialized with the corresponding piece that supports the method.
+An error is logged when a method does not find its expected functionality piece
+within an entity.  For example Some entity methods like [Exists](https://godoc.org/github.com/gazed/vu#Ent.Exists)
+work for any entity. Other methods like [Cam](https://godoc.org/github.com/gazed/vu#Ent.Cam)
+only work for a Scene entity created with [AddScene](https://godoc.org/github.com/gazed/vu#Eng)
+Both Scenes and Parts respond to the [AddPart](https://godoc.org/github.com/gazed/vu#Ent.AddPart)
+method.
+
+A Part based entity, representing a location and an orientation, can be
+added to with following `Make*` methods:
+```go
+func (e *Ent) MakeActor(shader, actor string) *Ent
+func (e *Ent) MakeBody(b Body) *Ent
+func (e *Ent) MakeEffect(shader, texture string) *Ent
+func (e *Ent) MakeLabel(shader, font string) *Ent
+func (e *Ent) MakeLight() *Ent
+func (e *Ent) MakeModel(shader string, attrs ...string) *Ent
+```
+The entity now responds to the methods specific to the added piece.
+Some common entity combinations are:
+* A Part by itself.
+* A Part with a Model.
+* A Part with a Model and a Body.
+* A Part with an Actor.
+* A Part with an Actor and a Body.
+* A Part with a Label.
+* A Part with a Light.
+* A Scene by itself.

@@ -1,8 +1,11 @@
+1. [Interpolation](#interpolation)
 1. [Animated Models](#bones)
 
 Animations are used to gradually illustrate changes to a model over a number
 of updates rather than, for example, instantly moving a model from one spot
 to another in a single update.
+
+## Interpolation <a name="interpolation" />
 
 Any model can appear to be animated by changing its properties, position,
 orientation, and scale, over time. Each time the engine
@@ -27,8 +30,9 @@ func (a *moveFocus) animate() (done bool) {
     return a.tick > a.maxTicks
 }
 ```
-The above code is part of an animation class that is called once to set
-some variables, and then called each update until it finishes.
+The above code is part of an application specific animation class that is
+called once to set some variables, and then called each update until
+it finishes.
 
 ## Animated Models <a name="bones" />
 
@@ -64,4 +68,4 @@ An animated model requires the following:
 
 See the [Animated Models](Examples#ma) example.
 
- ![eg/ma.go](images/ma.png)]
+![eg/ma.go](images/ma.png)

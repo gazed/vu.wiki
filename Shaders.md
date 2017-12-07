@@ -2,13 +2,13 @@
 1. [Uniforms](#uniforms)
 
 A shader is a set of programs that run on the graphics card (GPU).
-Each model can be associated with a different shader in order to handle
-a particular type of model data and to create a desired visual effect.
-For example animated models needs shaders that handle animation data,
-models colored with textures need shaders that handle texture mapping coordinates,
+Each model can be associated with a different shader in order to
+create a particular visual effect.
+For example animated models needs a shader that handles animation data,
+models colored with textures need a shader that handles texture mapping coordinates,
 specific shader code is needed to handle virtual lights. Some shaders need to
 do all of those and more. Ultimately one or more shaders must exist
-in order to render a 3D scene.
+in order to render models into a 3D scene.
 
 Currently the vu engine supports [GLSL](https://en.wikipedia.org/wiki/OpenGL_Shading_Language)
 shaders used by [OpenGL](https://www.opengl.org).
@@ -17,12 +17,12 @@ different shader program formats, eg: [Vulkan](https://www.khronos.org/vulkan/)
 ([SPIR-V](https://www.khronos.org/spir/)).
 
 Shader programming is different from CPU programming in a number of ways:
-* A shader is composed of smaller programs that run at different stages
-  of the graphics pipeline.
+* A shader is composed of multiple smaller programs that run at
+  different stages of the graphics pipeline.
 * Many instances of a shader program are being run in parallel in order
   efficiently process each model vertex and screen pixel.
 
-The vu engine provides built in shaders
+The vu engine provides some shaders
 from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 These are set using the [MakeModel](https://godoc.org/github.com/gazed/vu#Ent.MakeModel),
 [MakeLabel](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel),

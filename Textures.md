@@ -18,16 +18,18 @@ The texture mapping information can be created using the same tool that created
 the model. Basically each model vertex is assigned a 2D location in the texture
 so that each triangle of 3 verticies gets a portion of the overal texture image.
 
-Texture images for models don't always make sense as a standalone image.
-For example the rat texture in the [Model Animation](Examples#ma):
+Texture images for models don't always make sense in of themselves.
+For example the rat texture in the [Model Animation](Examples#ma) example
+works with a 3D model asset, but not as a standalone image.
 ![](images/rat0.png)
 
 ## Billboards <a name='billboards'/>
 
 Billboards are 2D images that always face the viewer, giving the impression
 of a 3D object, while being very effecient in 3D resources. For example the
-the spinning orange ball in the [Billboard](Examples#bb) uses only 4 verticies
-while an actual sphere will need 100's of verticies in order to appear round.
+the spinning orange ball in the [Billboard](Examples#bb) example uses only 4
+verticies while an actual sphere will need 100's of verticies in order to
+appear round.
 
 Using billboards means using a billboard aware shader with 2D images.
 Particles systems can make use of billboards such that the quad for
@@ -50,7 +52,7 @@ icon from the icon atlas for the icon model:
     icon := o.root.AddPart()
     iconFromAtlas(icon, iconAtlas, playIcon, iconCols, iconRows)
 ```
-The above code is based on the following utility methods:
+The above code is helped by the following 3D client side functions:
 ```go
 // iconFromAtlas creates a 2D icon using texture data from a texture atlas.
 // Icons are expected to be square. Indicies start at the top left and move
@@ -89,10 +91,9 @@ using vu and common patterns emerge.
 
 ## Generated Textures <a name='gentex'/>
 
-Textures can be created on the fly. This is done internally with vu engine
-support for shadows. It can also be done to display images generated from other
-scenes, ie: [SetTex](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
-
-It can also be done within your 3D application using the
-the [Set](https://godoc.org/github.com/gazed/vu#Texture) method to
-associate a procedurally generated runtime texture with a model.
+Textures can be created on the fly. This can be done to display images generated
+from other scenes, ie: [SetTex](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
+It can also be done by creating images within your 3D application using
+the standard Go [image](https://golang.org/pkg/image) package and then calling
+the vu [Set](https://godoc.org/github.com/gazed/vu#Texture) method to
+associate the image with a texture.

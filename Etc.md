@@ -7,21 +7,24 @@
 
 Etc discusses elements that may be useful for some 3D applications.
 These are provided by the vu engine as non-core utility methods and classes.
+As per the wiki guidelines, each section is intended as a starting point
+for further research and exploration.
 
 ## AI <a name="ai" />
 
-AI is used to make autonomous agents. It can also be used to aid player
-character interaction where the player dictates a general goal like "move to here"
-and the AI handles the rest.
+Artificial Intelligence is used to make autonomous agents. It can also be used
+to aid player character interaction where the player dictates a general goal
+like "move to here" and the AI handles the rest.
 
 Autonomous agents can appear to make decisions based on rules in behaviour trees.
 See the behaviour classes in the [ai](https://godoc.org/github.com/gazed/vu/ai) package.
 
 ### Paths<a name="paths" />
 
-Calculating paths from one 3D element to the next is often used when
-moving around in 2D levels with doors, walls, and other static elements.
-Pathing can be used to move autonomous agents towards individual goals.
+Calculating paths from one location to the next is often used when
+moving around in 2D levels with doors, walls, and other static elements that
+block the way. Pathing can be used to move autonomous agents towards individual
+goals and around any blocking elements.
 
 See the Path class in the [grid](https://godoc.org/github.com/gazed/vu/grid) package.
 
@@ -30,7 +33,8 @@ See the Path class in the [grid](https://godoc.org/github.com/gazed/vu/grid) pac
 Flow fields are used to calculate all possible paths to a single goal.
 This is used when there are many objects trying to get to the same place.
 Flow fields can more efficient than calculating individual paths for
-the each object. Flow fields are regenerated when the goals position changes.
+individual autonomouse agents. Flow fields needs to be regenerated when
+the goal position changes.
 
 The [Flow Field](Examples#ff) demonstrates multiple objects traversing a
 maze to reach a goal.
@@ -46,7 +50,7 @@ The [Ray Cast](Examples#rc) example demonstrates this.
 
 ## Sky Dome <a name="skydome" />
 
-Sky dome is used to add a background to a 3D scene. It is done using a camera
+A sky dome is used to add a background to a 3D scene. It is done using a camera
 that is fixed in the center of a box or dome object. The box or dome object has
 textures on the inside that look like a sky or some other desired backdrop.
 
@@ -61,7 +65,7 @@ scene.AddSky().MakeModel("uv", "msh:dome", "tex:sky")
 A sky dome is added using the [`AddSky`](https://godoc.org/github.com/gazed/vu#Ent.AddSky)
 method so that the sky dome is drawn first and appears behind the 3D scene.
 The sky dome camera uses the same orientation as the main scene camera so
-that the sky is updated when the main camera is spinning around to look at a scene.
+that the sky is updated as the main camera spins around to look at the scene.
 
 The [Sky Dome](Examples#sd) example demonstrates this.
 
@@ -77,3 +81,7 @@ height map that is used to create a model.
 
 The [Super Shapes](Examples#ss) is an example of using an algorithm to
 generate 3D shapes.
+
+The [Random Level](Examples#rl) as part of
+the [grid](https://godoc.org/github.com/gazed/vu/grid) package
+is an example of generating different 2D level layouts.

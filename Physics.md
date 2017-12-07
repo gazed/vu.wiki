@@ -20,4 +20,5 @@ of (a very small portion of) the [Bullet Physics](http://bulletphysics.org/wordp
 library.
 
 See the [Collision Resolution](Examples#cr) example.
-![eg/cr.go](images/cr.png)]
+
+![eg/cr.go](images/cr.png)

@@ -1,15 +1,19 @@
+1. [Labels](#labels)
 1. [Signed Distance Field](#sdf)
 
 Strings deals with displaying text strings in a 3D application.
 Strings can be used to display information as an 3D overlay ontop of
-the rendered 3D scene.
+the rendered 3D scene. Strings are displayed as a sequence of bitmapped
+letter images. The engine helps translate a string into the
+displayable image.
 
-Strings are created in the vu engine using
+## Labels <a name='labels' />
+
+Labels are created in the vu engine using
 the [MakeLabel](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel) method.
 `MakeLabel` is a helper method that associates a normal string shader
 with a bitmapped font image and a text font layout file.
 For example:
-
 ```go
     banner = bb.ui.AddPart().SetAt(100, 100, 0)
     banner.MakeLabel("txt", font).Typeset("Overlay Text")
@@ -33,9 +37,10 @@ Signed distance fields is a shader based algorithm combined with specially gener
 font bit-mapped images to mitigate the effects of pixelization when 3D fonts are
 viewed from close distances.
 
-The difference from regular fonts are:
-* Use a a SDF aware shader: ie: `sdf` from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+Dealing with SDF strings instead of regular strings means:
+* Using a a SDF aware shader: ie: `sdf` from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 * Creating and using corresponding SDF bitmapped font images.
 
-See the [sdf](https://godoc.org/github.com/gazed/vu/tools/sdf) utility which
-helps with generating SDF images and font files based on standard bmfont files.
+Also refer to the [sdf](https://godoc.org/github.com/gazed/vu/tools/sdf)
+utility which helps with generating SDF images and font files based on
+standard bmfont files.

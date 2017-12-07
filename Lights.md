@@ -16,7 +16,7 @@ from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 
 See the [Lighting](Examples#ps) example.
 
-![eg/lt.go](images/lt.png)]
+![eg/lt.go](images/lt.png)
 
 > _This is an area for lots of future work. More complicated lighting
 >  support involves enhancing the engine, possible with more render pass

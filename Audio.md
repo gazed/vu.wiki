@@ -1,5 +1,3 @@
-1. [Audio Devices](#audioDevices)
-
 Audio is added to 3D applications either as background music or
 as UI feedback. If it makes sense for something in a 3D app to
 cause a noise, then a noise should happen.
@@ -34,8 +32,6 @@ by assigning the listener to a specific Part.
    player.SetListener()
 ```
 See [SetListener](https://godoc.org/github.com/gazed/vu#Ent.SetListener).
-
-## Audio Devices <a name="audioDevices" />
 
 Sounds are played on device specific audio hardware. Specificaly sounds are
 played to a device layer API which then does the hard work of playing the sound
