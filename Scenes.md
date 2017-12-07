@@ -2,11 +2,11 @@
 1. [3D Scenes](#3D)
 1. [2D Scenes](#2D)
 
-Scenes are used to group a collection of Parts with a camera. All the models
-associated with Parts in a scene are rendered using the scenes camera.
-The camera represents the location of the viewer. Rotating the camera
-around a scene of 3D models is equivalent to rotating the entire scene
-in the opposite direction.
+Scenes are used to group a collection of [Parts](Parts) with a camera.
+All the models associated with Parts in a scene are rendered using the scenes
+camera. The camera represents the location of the viewer. Rotating the camera
+around a scene of 3D models is equivalent to rotating the entire scene in the
+opposite direction.
 
 A scene must be created prior to creating Parts and loading assets.
 ```go
@@ -23,10 +23,8 @@ Parts that have been culled will be ignored.
 
 There is one [Camera](https://godoc.org/github.com/gazed/vu#Camera) for each
 scene. Cameras for 3D scenes are positioned and rotated independently from Parts.
-
 Achieving smooth and intuitive camera movement, often in response to user input,
 is one of your challenges for 3D application programming.
-
 Different camera settings are used to render 2D and 3D scenes.
 
 ## 3D Scenes  <a name='3D'/>
@@ -60,7 +58,7 @@ Note that 2D cameras are not positioned. The X and Y values used to position
 objects correspond to screen positions in pixels and are relative to the
 bottom left corner of the screen.
 ```go
-    banner = bb.ui.AddPart().SetAt(100, 100, 0)
+    banner = ui.AddPart().SetAt(100, 100, 0)
     banner.MakeLabel("txt", font).Typeset("Overlay Text")
 ```
 The above code places a string label at position `100,100`, the bottom

@@ -5,6 +5,8 @@
 1. [Setup](Setup)
 1. [Create](Create)
    * [Assets](Assets)
+   * [Entities](Entities)
+   * [Parts](Parts)
    * [Models](Models)
    * [Scenes](Scenes)
    * [Shaders](Shaders)
