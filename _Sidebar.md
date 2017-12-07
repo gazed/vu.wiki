@@ -16,6 +16,7 @@
    * [Particles](Particles)
    * [Lights](Lights)
    * [Render Passes](Render)
+   * [Etc](Etc)
 1. [Ship](Ship)
    * [Build](Build)
    * [Mac App Store](MacOS)

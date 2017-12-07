@@ -36,3 +36,6 @@ viewed from close distances.
 The difference from regular fonts are:
 * Use a a SDF aware shader: ie: `sdf` from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
 * Creating and using corresponding SDF bitmapped font images.
+
+See the [sdf](https://godoc.org/github.com/gazed/vu/tools/sdf) utility which
+helps with generating SDF images and font files based on standard bmfont files.
