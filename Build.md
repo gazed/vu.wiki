@@ -5,9 +5,9 @@
 1. [Assets](#assets)
 1. [Extras](#extras)
 
-Builds refer to the creation of the 3D application executable.
-The executable is later packaged as needed, ie: when shipping to a
-company specific App Store.
+Building is defined as the creation of the 3D application executable and
+zipping the related 3D assets. The executable and assets are packaged as
+needed as part of a separate process, ie: when shipping to a specific App Store.
 
 ## Building <a name="building" />
 
@@ -52,21 +52,19 @@ func savedir() string {
 
 Builds on OSX need to use the system linker to produce a binary that is acceptable
 to the Mac App Store.
-
 ```
 go build -ldflags "-s -X main.version=1.0.0 -linkmode=external" -o target/proj proj
-                          ^                     ^                    ^          ^
-                          |                     |                    |          └ Your project ie: $HOME/go/src/proj
-                          |                     |                    └ Put the output executable somewhere disposable. 
-                          |                     └ OSX needs the clang linker to produce a valid binary.
-                          └ You can set a program variable during the build!
+                               ^               ^                    ^          ^
+                               |               |                    |          └ Your project ie: $HOME/go/src/proj
+                               |               |                    └ Put the output executable somewhere disposable. 
+                               |               └ OSX needs the clang linker to produce a valid binary.
+                               └ You can set a program variable during the build!
 ```
 
 ## WIN <a name="win" />
 
 Builds for Windows 10 PC's needs an extra flag to avoid having
 a command console popup in addition to the application window.
-
 ```
 go build -ldflags "-s -X main.version=1.0.0 -H windowsgui" -o target/proj proj
                           ^                     ^                    ^     ^
@@ -79,7 +77,7 @@ go build -ldflags "-s -X main.version=1.0.0 -H windowsgui" -o target/proj proj
 ## IOS <a name="ios" />
 
 Building a Go executable for IOS involves cross compiling. This means the executable
-needs to run on a ARM64 processor, but is built on a mac that has a AMD64 processor.
+needs to run on a ARM64 processor, but is built on a Mac that has a AMD64 processor.
 A full download of Xcode provides the necessary ARM64 binaries. The long build command
 below is mainly concerned with finding the right compiler and SDK libraries.
 Each time Xcode is updated these paths can be found using:
@@ -88,7 +86,7 @@ xcrun --sdk iphoneos --find clang
 xcrun --sdk iphoneos --show-sdk-path
 ```
 
-The full build command sets environment variables as part of the command.
+The full build command sets environment variables as part of the command context.
 ```bash
 env GOOS=darwin GOARCH=arm64 \\
 CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang \\
@@ -96,26 +94,24 @@ CXX=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolcha
 CGO_CFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS11.1.sdk -arch arm64 -miphoneos-version-min=10.0" \\
 CGO_LDFLAGS="-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS11.1.sdk -arch arm64 -miphoneos-version-min=10.0" \\
 CGO_ENABLED=1 \\
-go build -ldflags "-s -w -X main.version=1.0.0" -o target/jok jok
+go build -ldflags "-s -w -X main.version=1.0.0" -o target/PROJ PROJ
 ```
 
 ## Assets <a name="assets" />
 
 Creating and sharing a 3D Go program needs to ensure that the 3D assets
 are included as part of the build and that the assets can be located at runtime.
-The vu engine handled this by convention, looking for the 3D assets
-in the following places:
-
-
-* iOS expects to find assets.zip in the same directory as the executuable.
-* macOS expects to find assets.zip in the `../Resources/assets.zip`
-* Windows App Store builds expect assets.zip in `Assets/assests.zip`. This needs
+The vu engine handles this by convention, looking for the 3D assets
+in multiple places:
+* IOS expects to find `assets.zip` in the same directory as the executuable.
+* MacOS expects to find `../Resources/assets.zip`
+* Windows App Store builds `Assets/assests.zip`. This needs
   to be an absolute path based on the exe location.
-* with a casual build the assets.zip can be tacked onto the end of the binary.
+* Casual builds sometimes include `assets.zip` as part of the binary as follows.
 ```bash
-cat target/jok target/assets.zip > target/jokWithZip
-zip -A target/jokWithZip
-mv jokWithZip jok
+cat target/PROJ target/assets.zip > target/PROJwithZip
+zip -A target/PROJwithZip
+mv target/PROJwithZip target/PROJ
 ```
 Note that production binaries expect to find all assets in a zip file with
 the name `assets.zip`. Failing to find `assets.zip` in the above locations,
@@ -124,18 +120,15 @@ the [assets](Assets) section.
 
 Creating `assets.zip` is done as follows:
 ```bash
-cp $HOME/go/src/proj
+cp $HOME/go/src/PROJ
 zip target/assets.zip models/* source/* images/* audio/*
 ```
 
-Disclaimer: the command line zip utility used on windows was
-from [Info-Zip](http://www.info-zip.org).
-
 ## Extras <a name="extras"/>
 
-A build script is handy for running consistency checks on the project code.
-For example:
+A build script is a handy location for running consistency checks on
+the project code. For example:
 ```bash
-go fmt proj # A catch all for code formatting.
-golint proj # golint is from https://github.com/golang/lint
+go fmt PROJ # A catch all for code formatting.
+golint PROJ # golint is from https://github.com/golang/lint
 ```

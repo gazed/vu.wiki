@@ -2,9 +2,17 @@
 1. [Test](#test)
 1. [Submit](#submit)
 
-What follows are the commands needed to create and ship an iOS Go application.
-These are guidelines, not intended for copy-paste. Try each command by hand to
-ensure it works, adding them to your 3D apps build script as you progress.
+
+Packaging an application for the iOS App Store can be done by issuing
+a sequence of commands from a terminal as shown below.
+The commands are guidelines, not intended for copy-paste.
+Please try each command by hand to ensure it works as expected before adding
+them to your final build script.
+
+Shipping to the iOS App Store requires that you are registered for an Apple
+Developer Account (annual fee). This allows you to to create an application
+placeholder in the store and and upload your binary. It is also necessary
+to build on a Mac and test on an iOS device.
 
 ## Package <a name="package" />
 
@@ -30,11 +38,13 @@ static resources:
 Refer to the Apple documentation as to the contents of the above files.
 
 Notes:
-*  All of the xcrun tools are available as part of Xcode.
-*  You will need an Apple Developer Account (yearly fee) in order
-   to create the necessary provisioning profiles and code signing identities.
+* All of the xcrun tools are available as part of Xcode.
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
+* The commands below assume the binary and assets have already
+  been created as per the [Build](Build) section.
+* The commands below place all build output in a `target` directory.
+  Cleaning up after a build can be done by deleting the `target` directory.
 
 ```bash
 # Create the necessary directory structure for packaging `$HOME/go/src/PROJ`.
@@ -43,8 +53,6 @@ mkdir target/ios/PROJ.pkg/Payload
 mkdir target/ios/Images.xcassets/AppIcon.appiconset
 
 # Move the binary and the zipped assets into the ios app package directory.
-# Assumes that the Go executable is already built as target/PROJ and that the 3D
-# assets have been zipped into target/assets.zip.
 mv target/PROJ target/ios/PROJ.app/PROJ
 cp target/assets.zip target/ios/PROJ.app/assets.zip
 xcrun copypng -compress -strip-PNG-text ios/Default-568h@2x.png target/ios/PROJ.app/Default-568h@2x.png
@@ -81,16 +89,18 @@ ditto -V -c -k --norsrc target/ios/PROJ.pkg target/ios/PROJ.ipa
 
 Testing is done on an iOS device: iPhone or iPad (A watch has yet to be tried).
 The device also needs to have been added to your developer provisioning profile
-using iTunes Connect.
-Unlock your test device and connect it to your development computer.
+using iTunes Connect.  Unlock your test iOS device and connect it to your
+development computer.
 
 Open `Xcode menu : Window : Devices and Simulators`
+
 Select your device and install the developer package `target/ios/PROJ.app`.
 
 ## Submit <a name="submit" />
 
 IOS apps must be submitted for review before they can be sold on the App store.
 This can be done from an Xcode Tool called Application Loader:
+
 `Xcode menu : Open Developer Tool : Application Loader`
 
 From within Application Loader upload the signed app store submission

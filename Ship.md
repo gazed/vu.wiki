@@ -31,5 +31,8 @@ create and ship 3D Applications to the following stores:
 * The Mac App Store
 * The Windows 10 Store
 
-See [Jewel of Kings](http://www.jewelofkings.com), a recent vu engine based game
-that ships to all of the above online stores.
+It is your responsibility to meet the technical and legal requirements
+as per the store specific documentation.
+
+See [Jewel of Kings](http://www.jewelofkings.com), a recent vu engine
+based game that ships to all of the above online stores.

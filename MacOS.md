@@ -2,9 +2,16 @@
 1. [Test](#test)
 1. [Submit](#submit)
 
-What follows are the commands needed to create and ship a MacOS Go application.
-These are guidelines, not intended for copy-paste. Try each command by hand to
-ensure it works, adding them to your 3D apps build script as you progress.
+Packaging an application for the Mac App Store can be done by issuing
+a sequence of commands from a terminal as shown below.
+The commands are guidelines, not intended for copy-paste.
+Please try each command by hand to ensure it works as expected before adding
+them to your final build script.
+
+Shipping to the Mac App Store requires that you are registered for an Apple
+Developer Account (annual fee). This allows you to to create an application
+placeholder in the store and and upload your binary. It is also necessary
+to build and test on a Mac.
 
 ## Package <a name="package" />
 
@@ -20,10 +27,12 @@ static resources:
 Refer to the Apple documentation as to the contents of the above files.
 
 Notes:
-*  You will need an Apple Developer Account (yearly fee) in order
-   to create the necessary code signing identities.
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
+* The commands below assume the binary and assets have already
+  been created as per the [Build](Build) section.
+* The commands below place all build output in a `target` directory.
+  Cleaning up after a build can be done by deleting the `target` directory.
 
 ```bash
 # create the OSX application bundle directory structure.
@@ -51,8 +60,8 @@ productbuild --version 1.1 --sign "3rd Party Mac Developer Installer: YYY" --com
 
 ## Test <a name="test" />
 
-Testing on a mac can be done by running the executable.
-Checking signing compliance can be done with:
+Testing can be done by running the executable on a Mac.
+You can also check signing compliance with:
 ```bash
 codesign --verify --deep --strict --verbose=2 target/PROJ.app
 ```
@@ -61,6 +70,7 @@ codesign --verify --deep --strict --verbose=2 target/PROJ.app
 
 MacOS apps must be submitted for review before they can be sold on the Mac App store.
 This can be done from an Xcode Tool called Application Loader:
+
 `Xcode menu : Open Developer Tool : Application Loader`
 
 Alternatively you can download just the Application Loader from Apple instead of
