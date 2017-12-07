@@ -7,7 +7,7 @@
 
 Building is defined as the creation of the 3D application executable and
 zipping the related 3D assets. The executable and assets are packaged as
-needed as part of a separate process, ie: when shipping to a specific App Store.
+part of a separate process, ie: when shipping to a specific App Store.
 
 ## Building <a name="building" />
 
@@ -116,7 +116,7 @@ mv target/PROJwithZip target/PROJ
 Note that production binaries expect to find all assets in a zip file with
 the name `assets.zip`. Failing to find `assets.zip` in the above locations,
 the vu engine asset loader looks for the files on disk as per
-the [assets](Assets) section.
+the [Assets](Assets) section.
 
 Creating `assets.zip` is done as follows:
 ```bash
