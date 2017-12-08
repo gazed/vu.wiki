@@ -17,7 +17,8 @@ to aid player character interaction where the player dictates a general goal
 like "move to here" and the AI handles the rest.
 
 Autonomous agents can appear to make decisions based on rules in behaviour trees.
-See the behaviour classes in the [ai](https://godoc.org/github.com/gazed/vu/ai) package.
+See the behaviour classes in the [`vu/ai`](https://godoc.org/github.com/gazed/vu/ai)
+package.
 
 ### Paths<a name="paths" />
 
@@ -26,7 +27,8 @@ moving around in 2D levels with doors, walls, and other static elements that
 block the way. Pathing can be used to move autonomous agents towards individual
 goals and around any blocking elements.
 
-See the Path class in the [grid](https://godoc.org/github.com/gazed/vu/grid) package.
+See the Path class in the [`vu/grid`](https://godoc.org/github.com/gazed/vu/grid)
+package.
 
 ### Flow Field <a name="flowfield" />
 
@@ -62,7 +64,7 @@ scene.AddSky().MakeModel("uv", "msh:dome", "tex:sky")
         |                 └ standard texture shader.
         └ sky domes are drawn first using a special camera.
 ```
-A sky dome is added using the [`AddSky`](https://godoc.org/github.com/gazed/vu#Ent.AddSky)
+A sky dome is added using the [`Ent.AddSky`](https://godoc.org/github.com/gazed/vu#Ent.AddSky)
 method so that the sky dome is drawn first and appears behind the 3D scene.
 The sky dome camera uses the same orientation as the main scene camera so
 that the sky is updated as the main camera spins around to look at the scene.

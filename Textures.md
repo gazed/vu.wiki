@@ -102,5 +102,5 @@ Textures can be created on the fly. This can be done to display images generated
 from other scenes, ie: [`Ent.SetTex`](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
 It can also be done by creating images within your 3D application using
 the standard Go [image](https://golang.org/pkg/image) package and then calling
-the vu [`Set`](https://godoc.org/github.com/gazed/vu#Texture) method to
+the vu [`Texture.Set`](https://godoc.org/github.com/gazed/vu#Texture) method to
 associate the image with a texture.

@@ -13,7 +13,7 @@ and iterating over all the Part and Models in the scene.
 
 ## Camera  <a name='Camera'/>
 
-A [Camera](https://godoc.org/github.com/gazed/vu#Camera) represents the
+A [`Camera`](https://godoc.org/github.com/gazed/vu#Camera) represents the
 location of the viewer. There is one camera for each scene.
 2D and 3D scenes are created using different camera settings.
 
