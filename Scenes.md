@@ -2,35 +2,29 @@
 1. [3D Scenes](#3D)
 1. [2D Scenes](#2D)
 
-Scenes are used to group a collection of [Parts](Parts) with a camera.
-All the models associated with Parts in a scene are rendered using the scenes
-camera. The camera represents the location of the viewer. Rotating the camera
-around a scene of 3D models is equivalent to rotating the entire scene in the
-opposite direction.
-
-A scene must be created prior to creating Parts and loading assets.
+Scenes organize 3D application objects for [Rendering](Render) by grouping a
+collection of [Parts](Parts) and associated [Models](Models) with a camera.
 ```go
    scene3D = eng.AddScene()         // Perspective projection.
    scene2D = eng.AddScene().SetUI() // Orthographic projection.
 ```
-
-A scene is then used to create Parts. The Parts are used to load models.
-The vu engine renders, roughly once per display refresh, by iterating
-over all the Part/models in each scene.
-Parts that have been culled will be ignored.
+The vu engine renders, roughly once per display refresh, using the scenes camera
+and iterating over all the Part and Models in the scene.
 
 ## Camera  <a name='Camera'/>
 
-There is one [Camera](https://godoc.org/github.com/gazed/vu#Camera) for each
-scene. Cameras for 3D scenes are positioned and rotated independently from Parts.
-Achieving smooth and intuitive camera movement, often in response to user input,
-is one of your challenges for 3D application programming.
-Different camera settings are used to render 2D and 3D scenes.
+A [Camera](https://godoc.org/github.com/gazed/vu#Camera) represents the
+location of the viewer. There is one camera for each scene.
+2D and 3D scenes are created using different camera settings.
 
 ## 3D Scenes  <a name='3D'/>
 
-A 3D scene groups 3D models with a 3D perspective camera.
-
+A 3D scene groups 3D models with a 3D perspective camera. Cameras for 3D scenes
+are positioned and rotated independently from [Parts](Parts). Achieving smooth
+and intuitive camera movement, often in response to user input, is one of your
+3D application programming challenges. Note that rotating a camera around a
+scene of 3D models is equivalent to rotating the entire scene in the opposite
+direction.
 ```go
     scene := eng.AddScene()   // Scenes are 3D by default.
     scene.Cam().SetClip(0.1, 100).SetFov(60).SetAt(0, 10, 25)
@@ -40,9 +34,9 @@ location facing a specific direction. By default a camera is at the origin
 (0,0,0) looking down the -Z axis.
 
 By conventation a camera is always at the origin (0,0,0) in virtual space.
-Moving a camera one way is done by moving the scene in the opposite direction
-of the camera move. This way the camera stays at the same spot, but appears
-to move. Camera rotations are handled in the same manner.
+Moving a camera one way is accomplished by the vu engine moving the scene in the
+opposite direction of the camera move. This way the camera stays at the same
+spot, but appears to move. Camera rotations are handled in a similar manner.
 
 ## 2D Scenes  <a name='2D'/>
 

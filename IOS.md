@@ -41,7 +41,7 @@ Notes:
 * All of the xcrun tools are available as part of Xcode.
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
-* The commands below assume the binary and assets have already
+* The commands below assume the executable and assets have already
   been created as per the [Build](Build) section.
 * The commands below place all build output in a `target` directory.
   Cleaning up after a build can be done by deleting the `target` directory.

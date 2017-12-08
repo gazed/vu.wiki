@@ -76,12 +76,12 @@ and textures. The [vu/synth](https://godoc.org/github.com/gazed/vu/synth)
 package is a collection of utility classes and methods that help with
 procedural generation.
 
-The [Terrain Map](Examples#tm) is an example of a randomly generated
+[Terrain Map](Examples#tm) is an example of a randomly generated
 height map that is used to create a model.
 
-The [Super Shapes](Examples#ss) is an example of using an algorithm to
+[Super Shapes](Examples#ss) is an example of using an algorithm to
 generate 3D shapes.
 
-The [Random Level](Examples#rl) as part of
-the [grid](https://godoc.org/github.com/gazed/vu/grid) package
-is an example of generating different 2D level layouts.
+[Random Level](Examples#rl) is an example of generating different 2D level
+layouts, highlighting the [grid](https://godoc.org/github.com/gazed/vu/grid)
+package.

@@ -21,7 +21,7 @@ in a `win` directory to be used by the build commands below.
 The commands below refer to the following static resources:
 ```
    win/AppxManifest.xml  # XML describing your application.
-   win/OpenAL32.dll      # Ship OpenAL with the app. Its not on Win10 by default.
+   win/OpenAL32.dll      # Need to ship OpenAL with the app.
    win/org50x50.png      # Company logo.
    win/PROJ.ico          # program icon.
    win/PROJ.rc           # winres resource build directives.
@@ -33,7 +33,7 @@ the contents of these files.
 
 Notes:
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
-* The commands below assume the binary and assets have already
+* The commands below assume the executable and assets have already
   been created as per the [Build](Build) section.
 * The commands below place all build output in a `target` directory.
   Cleaning up after a build can be done by deleting the `target` directory.
@@ -73,8 +73,8 @@ able to handle zipping the assets together with the executable.
 ## Test <a name="test" />
 
 Testing can be done by running the executable on a windows 10 device.
-You can also run the test suite on your build output to ensure it will pass
-basic Windows Store validation.
+You can also run the `appcert` test suite on your build output to help
+it pass basic Windows Store validation.
 ```bash
 appcert reset
 appcert test -appxpackagepath /c/Users/Fe/code/src/PROJ/etc/target/PROJ.appx \

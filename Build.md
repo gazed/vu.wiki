@@ -76,10 +76,10 @@ go build -ldflags "-s -X main.version=1.0.0 -H windowsgui" -o target/proj proj
 
 ## IOS <a name="ios" />
 
-Building a Go executable for IOS involves cross compiling. This means the executable
-needs to run on a ARM64 processor, but is built on a Mac that has a AMD64 processor.
+Building a Go executable for IOS involves cross compiling. The executable needs
+to run on a ARM64 processor, but is built on a Mac that has a AMD64 processor.
 A full download of Xcode provides the necessary ARM64 binaries. The long build command
-below is mainly concerned with finding the right compiler and SDK libraries.
+below mainly deals with the paths to the right compiler and SDK libraries.
 Each time Xcode is updated these paths can be found using:
 ```bash
 xcrun --sdk iphoneos --find clang

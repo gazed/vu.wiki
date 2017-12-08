@@ -145,7 +145,7 @@ See the [Textures](Textures) section for more details.
 
 ## Fonts <a name="fonts" />
 
-Displaying string based text in 2D or 3D can be done with bitmapped fonts.
+Displaying [String](Strings) based text in 2D or 3D can be done with bitmapped fonts.
 Part of what an engine does is take the text you want displayed and turn it into
 a displayable image. This means taking a bitmapped image for each character in
 a string and displaying them side by side. It does this using information from 2

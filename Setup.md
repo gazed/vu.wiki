@@ -158,4 +158,6 @@ go build
 ./hello
 ```
 A small window will appear. It will have a green background and "Hello World"
-as the title.
+as the title. You can now experiment by adding code from any of the examples,
+or try downloading and running the vu engine reference game
+[Bampf](https://github.com/gazed/bampf).

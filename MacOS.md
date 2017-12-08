@@ -3,15 +3,14 @@
 1. [Submit](#submit)
 
 Packaging an application for the Mac App Store can be done by issuing
-a sequence of commands from a terminal as shown below.
+a sequence of commands from a mac terminal as shown below.
 The commands are guidelines, not intended for copy-paste.
 Please try each command by hand to ensure it works as expected before adding
 them to your final build script.
 
 Shipping to the Mac App Store requires that you are registered for an Apple
 Developer Account (annual fee). This allows you to to create an application
-placeholder in the store and and upload your binary. It is also necessary
-to build and test on a Mac.
+placeholder in the store and and upload your binary.
 
 ## Package <a name="package" />
 
@@ -29,7 +28,7 @@ Refer to the Apple documentation as to the contents of the above files.
 Notes:
 * `PROJ` is replaced with your `$HOME/go/src/proj` project name.
 * `XXX`, `YYY` are replaced with your developer and distribution code signing names.
-* The commands below assume the binary and assets have already
+* The commands below assume the executable and assets have already
   been created as per the [Build](Build) section.
 * The commands below place all build output in a `target` directory.
   Cleaning up after a build can be done by deleting the `target` directory.
@@ -69,7 +68,7 @@ codesign --verify --deep --strict --verbose=2 target/PROJ.app
 ## Submit <a name="submit" />
 
 MacOS apps must be submitted for review before they can be sold on the Mac App store.
-This can be done from an Xcode Tool called Application Loader:
+This can be done from an Xcode tool called Application Loader:
 
 `Xcode menu : Open Developer Tool : Application Loader`
 
