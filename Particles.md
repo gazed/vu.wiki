@@ -10,7 +10,7 @@ capable [Shader](Shaders).
 
 See the [Particles](Examples#ps) example.
 
-![eg/ps.go](images/ps.png)]
+![eg/ps.go](images/ps.png)
 
 > _There is much more to be done here to support the marvelous particle effects
 > seen in many games. This may take the form of a separate particle effect asset
@@ -20,7 +20,7 @@ See the [Particles](Examples#ps) example.
 
 CPU particles are created and controlled by the 3D application. Each update the
 application adds, deletes, and moves particles as necessary to achieve the desired
-affect. The [`SetMover`](https://godoc.org/github.com/gazed/vu#Ent.SetMover)
+affect. The [`Ent.SetMover`](https://godoc.org/github.com/gazed/vu#Ent.SetMover)
 method is used to register the engine callback. In the code snippet below it is
 the `ps.fall` callback method that is responsible for manipulating the particle
 position and lifespans each update.

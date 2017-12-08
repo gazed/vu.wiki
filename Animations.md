@@ -40,7 +40,8 @@ Animated models changes the position of a models verticies from one pose to anot
 It is possible to have multiple animations for a single model. These can be used to 
 make a 3D avatar appear to running or jumping.
 
-Animated models are created in the vu engine using [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor).
+Animated models are created in the vu engine using
+[`Ent.MakeActor`](https://godoc.org/github.com/gazed/vu#Ent.MakeActor).
 `MakeActor` is a helper method that associates a animation capable shader
 with the model and animation assets. For example:
 ```go
@@ -48,20 +49,20 @@ with the model and animation assets. For example:
     part := scene.AddPart()
     part.MakeActor("anim", "runner")
 ```
-Associates the `anim` shader from [`shader.go`](https://github.com/gazed/vu/blob/master/shader.go)
+Associates the `anim` shader from [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go)
 with the animation asset available from `models/runner.iqm` and the model
 texture asset from `models/runner0.png`.
 
 An animated model requires the following:
 * Model data and animation data created using a 3rd party tool like [Blender](https://www.blender.org).
 * A shader that understands animation data. See the `anim` shader
-  in [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+  in [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 * Vu engine methods to create and control animations:
-  [MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor),
-  [Animate](https://godoc.org/github.com/gazed/vu#Ent.Animate),
-  [Action](https://godoc.org/github.com/gazed/vu#Ent.Action),
-  [Actions](https://godoc.org/github.com/gazed/vu#Ent.Actions), and
-  [Pose](https://godoc.org/github.com/gazed/vu#Ent.Pose).
+  [`Ent.EntMakeActor`](https://godoc.org/github.com/gazed/vu#Ent.MakeActor),
+  [`Ent.EntAnimate`](https://godoc.org/github.com/gazed/vu#Ent.Animate),
+  [`Ent.EntAction`](https://godoc.org/github.com/gazed/vu#Ent.Action),
+  [`Ent.EntActions`](https://godoc.org/github.com/gazed/vu#Ent.Actions), and
+  [`Ent.EntPose`](https://godoc.org/github.com/gazed/vu#Ent.Pose).
 
 See the [Animated Models](Examples#ma) example.
 

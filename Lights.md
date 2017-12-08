@@ -14,7 +14,7 @@ and orientation in the virtual world.
 ```
 
 Lighting effects require light aware shaders. See `gouraud` and `phong` shaders
-from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+from [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 See the [Lighting](Examples#lt) example.
 
 ![eg/lt.go](images/lt.png)

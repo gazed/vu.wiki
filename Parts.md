@@ -21,11 +21,11 @@ with 3D assets.
 A Part has a location in 3D space. The location can be set once for static objects
 or continuously updated for dynamic objects. Changing the location of a Part
 affects its associated model and the models of any child Parts.
-See [Ent.SetAt](https://godoc.org/github.com/gazed/vu#Ent.SetAt)
+See [`Ent.SetAt`](https://godoc.org/github.com/gazed/vu#Ent.SetAt)
 
 Similarly a Part has an orientation. Changing the direction it faces
 affects its associated model and the models of any child Parts.
-See [Ent.SetSpin](https://godoc.org/github.com/gazed/vu#Ent.SetSpin)
+See [`Ent.SetSpin`](https://godoc.org/github.com/gazed/vu#Ent.SetSpin)
 
 ## Scaling <a name="scaling" />
 
@@ -34,12 +34,12 @@ and the models of any child Parts. Scaling values larger than 1 make an model
 larger. Use positive fractional amounts, between 0 and 1, to make a model smaller.
 For example using scale values of 0.5 shrinks a model to half size, using values
 of 2 doubles a models size.
-See [Ent.SetScale](https://godoc.org/github.com/gazed/vu#Ent.SetScale)
+See [`Ent.SetScale`](https://godoc.org/github.com/gazed/vu#Ent.SetScale)
 
 ## Children <a name="children" />
 
 A Part can have child Parts. A child Part is created when calling the
-[Ent.AddPart](https://godoc.org/github.com/gazed/vu#Ent.AddPart) method
+[`Ent.AddPart`](https://godoc.org/github.com/gazed/vu#Ent.AddPart) method
 on a Part entity. Any position or orientation changes to a parent Part
 also apply to all child Parts.
 
@@ -50,7 +50,7 @@ and orientation of a parent object also affects its child objects.
 
 Culling is used to control which models are rendered to a scene at any given time.
 A Part can be culled, which means any associated model, and all child Parts
-are not rendered. See [Cull](https://godoc.org/github.com/gazed/vu#Ent.Cull)
+are not rendered. See [`Ent.Cull`](https://godoc.org/github.com/gazed/vu#Ent.Cull)
 
 One technique is to have a parent Part as the root of all others so that
 an entire group of child Part models can be quickly removed from the display.

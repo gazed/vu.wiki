@@ -7,7 +7,7 @@ are 3D models, digital art, model animation data, digital sounds, music, etc.
 
 Code is used to load, manipulate, and animate assets based on user input.
 Code dictates which assets to use and how assests are presented to the user.
-Code and the vu engine API's are the topics of the following sub-sections.
+Code and the vu engine API's are the topics of the Create sub-sections.
 
 While the vu engine provides API's to help with the coding, the coder
 is expected to provide a working program with stub assets to help the asset

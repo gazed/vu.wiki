@@ -18,9 +18,9 @@ Rendering shadows requires two different shaders: one shader that understands
 how to generate shadow map information and another shader that displays shadows
 by using the shadow map information. A vu engine implementation of these shaders
 are called `castShadow` and `showShadow` are can be found
-in [vu/shadow.go](https://github.com/gazed/vu/blob/master/shadow.go)
+in [`vu/shadow.go`](https://github.com/gazed/vu/blob/master/shadow.go)
 
-See [SetShadows](https://godoc.org/github.com/gazed/vu#Ent.SetShadows)
+See [`Ent.SetShadows`](https://godoc.org/github.com/gazed/vu#Ent.SetShadows)
 and the [Shadow Map](Examples#sm) example.
 
 ![eg/sm.go](images/sm.png)]

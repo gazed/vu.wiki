@@ -23,7 +23,7 @@ so that each triangle of 3 verticies gets a portion of the overall texture image
 ```
 The `uv` shader above is a texture mapping aware shader that maps the `wall`
 texture onto the `icon` model. The `uv` shader code can be found in
-[vu/shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+[`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 
 Texture images for 3D [Models](Models) are intended to work with a particular
 model and not as a standalone art piece, ie: the rat texture in the
@@ -99,8 +99,8 @@ created and common patterns emerge.
 ## Generated Textures <a name='gentex'/>
 
 Textures can be created on the fly. This can be done to display images generated
-from other scenes, ie: [SetTex](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
+from other scenes, ie: [`Ent.SetTex`](https://godoc.org/github.com/gazed/vu#Ent.SetTex)
 It can also be done by creating images within your 3D application using
 the standard Go [image](https://golang.org/pkg/image) package and then calling
-the vu [Set](https://godoc.org/github.com/gazed/vu#Texture) method to
+the vu [`Set`](https://godoc.org/github.com/gazed/vu#Texture) method to
 associate the image with a texture.

@@ -23,13 +23,13 @@ Shader programming is different from CPU programming in a number of ways:
   efficiently process each model vertex and screen pixel.
 
 The vu engine provides some shaders
-from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+from [`shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 These are set on [Models](Models) as part of the
-[Ent.MakeModel](https://godoc.org/github.com/gazed/vu#Ent.MakeModel),
-[Ent.MakeLabel](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel),
-[Ent.MakeEffect](https://godoc.org/github.com/gazed/vu#Ent.MakeEffect),
-and [Ent.MakeActor](https://godoc.org/github.com/gazed/vu#Ent.MakeActor) methods.
-[Ent.SetUniform](https://godoc.org/github.com/gazed/vu#Ent.SetUniform) is used
+[`Ent.MakeModel`](https://godoc.org/github.com/gazed/vu#Ent.MakeModel),
+[`Ent.MakeLabel`](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel),
+[`Ent.MakeEffect`](https://godoc.org/github.com/gazed/vu#Ent.MakeEffect),
+and [`Ent.MakeActor`](https://godoc.org/github.com/gazed/vu#Ent.MakeActor) methods.
+[`Ent.SetUniform`](https://godoc.org/github.com/gazed/vu#Ent.SetUniform) is used
 to directly set a value for a shader variable.
 
 ## GLSL <a name='glsl'/>
@@ -42,8 +42,7 @@ stages of the GPU graphics pipeline.
 The vertex shader is runs first to transform `in_v` local-space model
 verticies into world space using a `mvpm` transform matrix. The `mvpm` transform
 matrix is set by the vu engine based on a combination of the models world-space
-[Part](https://godoc.org/github.com/gazed/vu#Ent.AddPart) and the
-[Scenes](Scenes) [Camera](https://godoc.org/github.com/gazed/vu#Camera).
+[Part](Parts) and the [Scenes](Scenes) [`Camera`](https://godoc.org/github.com/gazed/vu#Camera).
 ```glsl
 uniform mat4 mvpm;
 
@@ -78,7 +77,7 @@ The above shader programs are used to draw the [Triangle](Examples#tr) example.
 
 Shaders, as programs, expect input data and parameters.
 The shaders and data comes from 3D [Assets](Assets) loaded by the vu engine using
-the [Ent.MakeModel](https://godoc.org/github.com/gazed/vu#Ent.MakeModel) method.
+the [`Ent.MakeModel`](https://godoc.org/github.com/gazed/vu#Ent.MakeModel) method.
 `MakeModel` links a shader with 3D asset data. The model and asset data is combined
 in the engine to provide the input parameters expected by a shader.
 Shader input generally takes two forms:
@@ -104,7 +103,7 @@ variables set automatically by the vu engine are:
 * `ka   ` model ambient color: 3 r,g,b floats.
 
 Other shader uniforms are set directly by your 3D application using
-the [Ent.SetUniform](https://godoc.org/github.com/gazed/vu#Ent.SetUniform) method.
+the [`Ent.SetUniform`](https://godoc.org/github.com/gazed/vu#Ent.SetUniform) method.
 For example the following snippet shows the `ratio` uniform expected
 by the `land` shader being set to the value of `textureRatio`.
 ```go
@@ -115,6 +114,6 @@ by the `land` shader being set to the value of `textureRatio`.
 ```
 
 See the `bindUniforms` method
-in [vu/render/opengl.go](https://github.com/gazed/vu/blob/master/render/opengl.go)
+in [`vu/render/opengl.go`](https://github.com/gazed/vu/blob/master/render/opengl.go)
 for some engine implementation details related to mapping program
 variables to shader uniforms.

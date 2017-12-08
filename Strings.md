@@ -10,7 +10,7 @@ by generating a displayable image from string characters.
 ## Labels <a name='labels' />
 
 Labels are created in the vu engine using
-the [MakeLabel](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel) method.
+the [`Ent.MakeLabel`](https://godoc.org/github.com/gazed/vu#Ent.MakeLabel) method.
 `MakeLabel` is a helper method that associates a normal string shader
 with a bitmapped font image and a text font layout file.
 For example:
@@ -22,7 +22,6 @@ For example:
                        |      └ name of font file source/font.fnt and texture atlas images/font.png 
                        └ default string shader from vu/shader.go
 ```
-
 The string in this case is being displayed as part of a 2D scene so the
 z position is always 0. The x,y position values are specified in pixels
 and relative to the bottom left corner of the screen.
@@ -40,7 +39,7 @@ specially generated font bit-mapped [Texture Atlas](Textures#atlas).
 SDF mitigates the effects of pixelization when 3D fonts are viewed close-up.
 
 Dealing with SDF strings instead of regular strings means:
-* Using a a SDF aware shader: ie: `sdf` from [shader.go](https://github.com/gazed/vu/blob/master/shader.go).
+* Using a a SDF aware shader: ie: `sdf` from [`shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 * Creating and using corresponding SDF bitmapped font images.
 
 Also refer to the [sdf](https://godoc.org/github.com/gazed/vu/tools/sdf)

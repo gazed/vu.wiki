@@ -72,7 +72,7 @@ The [Sky Dome](Examples#sd) example demonstrates this.
 ## Procedural Generation <a name="synth" />
 
 Procedural generation is the use of algorithms to create 3D assets like models
-and textures. The [vu/synth](https://godoc.org/github.com/gazed/vu/synth)
+and textures. The [`vu/synth`](https://godoc.org/github.com/gazed/vu/synth)
 package is a collection of utility classes and methods that help with
 procedural generation.
 
