@@ -4,11 +4,10 @@
    * [Vu](#vu)
 1. [First Program](#hello)
 
-Setup details the one-time installation of the tools and libraries needed to
-create 3D applications with the vu engine: primarily the Go programming
+Setup details the one-time installation of the tools needed to create 3D
+applications with the vu engine. The minimum tools set is: the Go programming
 languague, OS specific developer tools like a native compiler, a command line
-terminal, and at least a text editor. Development is currently only for
-64bit OS's and devices.
+terminal, and a text editor. All development is based on 64bit OS's and devices.
 
 ## Install <a name="install" />
 
@@ -52,7 +51,7 @@ Install the vu engine locally. The vu engine is available
 from [github.com/gazed/vu](https://github.com/gazed/vu).
 There are a couple of options to install it.
 
-#### Install Option 1
+#### Install Vu Option 1
 
 Use `go get` to fetch a local copy of the vu engine code base.
 vu will be installed in `$HOME/go/src/github.com/gazed/vu`
@@ -77,7 +76,7 @@ Vendoring allows each of your projects to reference a different copy of the
 vu code base. This ensures that your project will continue to work
 even if the github version of the vu engine is updated.
 
-#### Install Option 2
+#### Install Vu Option 2
 
 For more serious and long term development treat the vu code as your own
 and place it at the same level as your other go projects.
