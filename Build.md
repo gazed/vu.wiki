@@ -99,15 +99,15 @@ go build -ldflags "-s -w -X main.version=1.0.0" -o target/PROJ PROJ
 
 ## Assets <a name="assets" />
 
-Creating and sharing a 3D Go program needs to ensure that the 3D assets
+Creating and sharing a 3D Go program needs to ensure that the 3D [Assets](Assets)
 are included as part of the build and that the assets can be located at runtime.
 The vu engine handles this by convention, looking for the 3D assets
 in multiple places:
 * IOS expects to find `assets.zip` in the same directory as the executuable.
 * MacOS expects to find `../Resources/assets.zip`
-* Windows App Store builds `Assets/assests.zip`. This needs
-  to be an absolute path based on the exe location.
-* Casual builds sometimes include `assets.zip` as part of the binary as follows.
+* Windows App Store builds `Assets/assests.zip`. Internally this is referenced
+  as an absolute path based on the exe install location.
+* Casual builds may include `assets.zip` as part of the binary as follows.
 ```bash
 cat target/PROJ target/assets.zip > target/PROJwithZip
 zip -A target/PROJwithZip

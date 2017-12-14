@@ -70,7 +70,7 @@ Any problems in Vu are purely the responsibility of the author.
 This wiki forms the manual for the vu engine. Its intent is to provide brief
 introductions and overviews to the main 3D programming subject matter areas.
 Based on your application needs and background experience, some subject areas,
-like [Physics](#Physics), [Shaders](#Shaders), or shipping to an App Store,
+like [Physics](Physics), [Shaders](Shaders), or shipping to an App Store,
 may need to be supplemented with general search engine based research.
 
 For the most part, the wiki pages attempt to be brief and provide links

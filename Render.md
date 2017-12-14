@@ -23,7 +23,7 @@ in [`vu/shadow.go`](https://github.com/gazed/vu/blob/master/shadow.go)
 See [`Ent.SetShadows`](https://godoc.org/github.com/gazed/vu#Ent.SetShadows)
 and the [Shadow Map](Examples#sm) example.
 
-![eg/sm.go](images/sm.png)]
+![eg/sm.go](images/sm.png)
 
 ## Render to Texture <a name="portals" />
 
@@ -44,7 +44,7 @@ This rendering technique is the essence of the popular Portal game.
 
 See the [Render to Texture](Examples#tt) example.
 
-![eg/tt.go](images/tt.png)]
+![eg/tt.go](images/tt.png)
 
 > _More render passes are needed to enable other rendering effects.
 > Part of the work in adding render passes will be the design of an
