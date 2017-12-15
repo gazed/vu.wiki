@@ -3,9 +3,10 @@
 
 A render pass is a traversal of all the [Scenes](Scenes), [Parts](Parts)
 and associated [Models](Models) to generate the low level draw information
-needed by the GPU and the [Shaders](Shaders). Multiple render passes are needed
-when one render pass needs information that can only be created by a previous
-render pass. Examples of this are shadows and rendering to a texture.
+needed by the GPU and the [Shaders](Shaders). There may be more than one render
+pass where later render passes consume output from previous render passes.
+Examples of multiple rendering passes are rendering shadows and rendering
+to a texture.
 
 ## Shadows <a name="shadows" />
 
@@ -46,7 +47,7 @@ See the [Render to Texture](Examples#tt) example.
 
 ![eg/tt.go](images/tt.png)
 
-> _More render passes are needed to enable other rendering effects.
-> Part of the work in adding render passes will be the design of an
-> intuitive API for controlling and sequencing the render passes._
-
+> __Future Possibilties__: _More render passes are needed to enable other
+> rendering effects. Part of the work in adding render passes will be the design
+> of an intuitive and generalized API for controlling and sequencing the render
+> passes._

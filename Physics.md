@@ -4,7 +4,7 @@ It can be useful to prevent an object representing a virtual avatar from
 walking through a virtual wall.
 
 Physics is optional. It works by associating an extra invisible shape with a
-given [Model](Models). Like models, a physics object is positioned and orientated
+given [Model](Models). Like models, a physics object is positioned and oriented
 by associating a physics body with a [Part](Parts). To appear realistic, the physics
 object is sized to be roughly the same as the virtual model.
 ```go
@@ -23,6 +23,6 @@ See the [Collision Resolution](Examples#cr) example.
 
 ![eg/cr.go](images/cr.png)
 
-> _Physics is an area for lots of future work. One possible direction is to
-> support a single type of a convex hull collision rather than implementing
-> collisions for different shapes._
+> __Future Possibilties__: _Physics is an area for lots of future work. One possible
+> direction is to support a single type of a convex hull collision rather than
+> implementing collisions for different shapes._

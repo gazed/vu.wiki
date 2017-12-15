@@ -12,9 +12,9 @@ See the [Particles](Examples#ps) example.
 
 ![eg/ps.go](images/ps.png)
 
-> _There is much more to be done here to support the marvelous particle effects
-> seen in many games. This may take the form of a separate particle effect asset
-> creation tool._
+> __Future Possibilties__: _There is much more to be done here to support the
+> marvelous particle effects seen in many games. This may take the form of a
+> separate particle effect asset creation tool._
 
 ## CPU Particles <a name="cpu" />
 

@@ -2,19 +2,19 @@
 1. [Test](#test)
 1. [Submit](#submit)
 
-Packaging an application for the Mac App Store can be done by issuing
+Packaging an application for the mac app store can be done by issuing
 a sequence of commands from a mac terminal as shown below.
 The commands are guidelines, not intended for copy-paste.
 Please try each command by hand to ensure it works as expected before adding
 them to your final build script.
 
-Shipping to the Mac App Store requires that you are registered for an Apple
+Shipping to the mac app store requires that you are registered for an Apple
 Developer Account (annual fee). This allows you to to create an application
 placeholder in the store and and upload your binary.
 
 ## Package <a name="package" />
 
-Extra resources like icons are needed to ship a binary to the Mac App Store.
+Extra resources like icons are needed to ship a binary to the mac app store.
 These are created as part of development and stored in an `macos` directory to
 be used by the build commands below. The commands below refer to the following
 static resources:
@@ -59,7 +59,7 @@ productbuild --version 1.1 --sign "3rd Party Mac Developer Installer: YYY" --com
 
 ## Test <a name="test" />
 
-Testing can be done by running the executable on a Mac.
+Testing can be done by running the executable on a mac.
 You can also check signing compliance with:
 ```bash
 codesign --verify --deep --strict --verbose=2 target/PROJ.app
@@ -67,7 +67,7 @@ codesign --verify --deep --strict --verbose=2 target/PROJ.app
 
 ## Submit <a name="submit" />
 
-MacOS apps must be submitted for review before they can be sold on the Mac App store.
+MacOS apps must be submitted for review before they can be sold on the mac app store.
 This can be done from an Xcode tool called Application Loader:
 
 `Xcode menu : Open Developer Tool : Application Loader`

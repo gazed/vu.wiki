@@ -15,13 +15,12 @@ creators. This is a somewhat similar, but slightly more awkward method than
 traditional 3D engine app development, in which a 3D editor is provided to
 help asset creators position and preview assets in virtual space.
 
-> _It would be nice to have a visual editor. It would be nice to have it
->  standalone and appearing somewhat separate from the engine. Existing 3D
->  editors are engine specific and output assets in a an engine specific format.
->  In any case, a 3D editor is a substantial piece of work. This is especially
->  true for Go as writing one would first require a GUI library._
-
-> _Fortunately its just the open source visual editor that is missing.
->  Blender is an excellent open source tool for modelling. Likewise Gimp
->  for creating art. These are just a few of many open source tools available
->  to create 3D assets._
+> __Future Possibilties__: _It would be nice to have a 3D asset editor to support
+> content creators. It would be nice to have it standalone and appearing somewhat
+> separate from the engine. Existing 3D editors are engine specific and output
+> assets in a an engine specific format. In any case, a 3D editor is a substantial
+> piece of work. This is especially true for Go as writing one would first require
+> a GUI library. Fortunately its just the open source 3D editor that is missing.
+> Blender is an excellent open source tool for modelling. Likewise Gimp for
+> creating art. These are just a few of many open source tools available
+> to create 3D assets._

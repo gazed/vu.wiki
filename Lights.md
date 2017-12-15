@@ -19,6 +19,7 @@ See the [Lighting](Examples#lt) example.
 
 ![eg/lt.go](images/lt.png)
 
-> _This is an area for lots of future work. More complicated lighting support
->  involves enhancing the engine to support more [render passes](Render)
->  and creating shaders that can handle multiple light sources._
+> __Future Possibilties__: _This is an area for lots of future work. More
+> complicated lighting support involves enhancing the engine to support more
+> [render passes](Render) and creating shaders that can handle multiple light
+> sources._
