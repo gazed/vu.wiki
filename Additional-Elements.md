@@ -5,9 +5,9 @@
 1. [Sky Dome](#skydome)
 1. [Procedural Generation](#synth)
 
-Etc discusses elements that may be useful for some 3D applications.
+Addition elements may be useful for some 3D applications.
 These are provided by the vu engine as non-core utility methods and classes.
-As per the wiki guidelines, each section is intended as a starting point
+As per the wiki guidelines, each section is intended as the starting point
 for further research and exploration.
 
 ## AI <a name="ai" />
