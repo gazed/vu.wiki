@@ -47,9 +47,9 @@ with the model and animation assets. For example:
 ```go
     scene := eng.AddScene()
     part := scene.AddPart()
-    part.MakeActor("anim", "runner")
+    part.MakeActor("animated", "runner")
 ```
-Associates the `anim` shader from [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go)
+Associates the `animated` shader from [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go)
 with the animation asset available from `models/runner.iqm` and the model
 texture asset from `models/runner0.png`.
 

@@ -19,10 +19,10 @@ the model. Basically each model vertex is assigned a 2D location in the texture
 so that each triangle of 3 verticies gets a portion of the overall texture image.
 ```go
     block := scene.AddPart()
-    block.MakeModel("uv", "msh:icon", "tex:wall")
+    block.MakeModel("textured", "msh:icon", "tex:wall")
 ```
-The `uv` shader above is a texture mapping aware shader that maps the `wall`
-texture onto the `icon` model. The `uv` shader code can be found in
+The `textured` shader above is a texture mapping aware shader that maps the
+`wall` texture onto the `icon` model. The `textured` shader code can be found in
 [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 
 Texture images for 3D [Models](Models) are intended to work with a particular
@@ -65,7 +65,7 @@ The above code is helped by the following 3D client side functions:
 // Icons are expected to be square. Indicies start at the top left and move
 // across columns before decending to the next row.
 func iconFromAtlas(icon *vu.Ent, atlas string, index, rows, cols int) {
-    model := icon.MakeModel("uv", "tex:"+atlas)
+    model := icon.MakeModel("textured", "tex:"+atlas)
     model.GenMesh("icon" + strconv.Itoa(index))
     initIconMesh(model.Mesh())                    // called once.
     setIconImage(model.Mesh(), index, rows, cols) // called to change image.

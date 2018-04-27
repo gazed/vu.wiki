@@ -16,10 +16,10 @@ with a bitmapped font image and a text font layout file.
 For example:
 ```go
     banner = bb.ui.AddPart().SetAt(100, 100, 0)
-    banner.MakeLabel("txt", font).Typeset("Overlay Text")
-                       ^      ^      ^
-                       |      |      └ set the string to be displayed.
-                       |      └ name of font file source/font.fnt and texture atlas images/font.png 
+    banner.MakeLabel("labeled", font).SetStr("Overlay Text")
+                       ^         ^      ^
+                       |         |      └ set the string to be displayed.
+                       |         └ name of font file source/font.fnt and texture atlas images/font.png 
                        └ default string shader from vu/shader.go
 ```
 The string in this case is being displayed as part of a 2D scene so the

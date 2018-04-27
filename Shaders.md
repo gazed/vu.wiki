@@ -37,39 +37,39 @@ to directly set a value for a shader variable.
 OpenGL shaders are written in a programming language
 called [GLSL](https://en.wikipedia.org/wiki/OpenGL_Shading_Language) .
 A shader is comprised of different programs that run at different
-stages of the GPU graphics pipeline.
+stages of the GPU graphics pipeline. The pipeline is responsible for
+turning objects, like triangles, into screen pixels.
 
 The vertex shader is runs first to transform `in_v` local-space model
-verticies into world space using a `mvpm` transform matrix. The `mvpm` transform
-matrix is set by the vu engine based on a combination of the models world-space
-[Part](Parts) and the [Scenes](Scenes) [`Camera`](https://godoc.org/github.com/gazed/vu#Camera).
+verticies into world space using `pm,vm,mm` transform matricies. The transform
+matricies are set by the vu engine from the models world-space [Part](Parts)
+and the [Scenes](Scenes) [`Camera`](https://godoc.org/github.com/gazed/vu#Camera).
 ```glsl
-uniform mat4 mvpm;
+uniform mat4 pm; // Projection matrix
+uniform mat4 vm; // View (camera) matrix
+uniform mat4 mm; // Model matrix
 
-layout(location=0) in vec3 in_v;
-layout(location=3) in vec4 in_c;
+layout(location=0) in vec3 in_v; // Vertex position.
+layout(location=3) in vec4 in_c; // Vertex color.
 
-out vec4 ex_Color;
+out vec4 v_color;
 
-void main(void)
-{
-   gl_Position = mvpm * vec4(in_v, 1.0);
-   v_Color = in_c;
+void main(void) {
+   v_color = in_c;
+   gl_Position = pm * vm * mm * vec4(in_v, 1.0);
 }
 ```
 The example glsl vertex program above expects a 3 x,y,z position floats for each
 `in_v` vertex and a corresponding per-vertex 4 `in_c` r,g,b,a color floats.
 It outputs vertex postion and color information, needed by the fragment shader below.
 ```glsl
-in  vec4 v_Color;
-out vec4 out_Color;
+in  vec4 v_color; // Interpolated vertex color.
+out vec4 f_color; // Fragment color.
 
-void main(void)
-{
-   out_Color = v_Color;
+void main(void) {
+   f_color = v_color;
 }
 ```
-As the GPU turns trangles into screen pixels.
 The fragment shader above outputs the color for a given screen pixel.
 The above shader programs are used to draw the [Triangle](Examples#tr) example.
 
@@ -88,9 +88,9 @@ Shader input generally takes two forms:
 The vu engine tries to match the uniforms expected by the shader with
 the uniform data provided by the application code. Some shader uniform
 variables set automatically by the vu engine are:
-* `mvpm ` for model-view-projection matrix. Multiplication of the `mvm` and `pm` matricies.
-* `mvm  ` for model-view matrix. Combination of the model position and camera position.
 * `pm   ` for projection matrix. Camera type, ie: Perspective or Orthographic.
+* `vm   ` for view matrix. Camera location and orienation.
+* `mm   ` for model matrix. Model location, orientation, and scale.
 * `sm   ` shadow map generated texture for model shadows.
 * `dbm  ` depth bias matrix used for shadows.
 * `bpos ` bone position information for animated models.

@@ -62,8 +62,8 @@ Drops of Vu are made open source as a thank you and appreciation for the blogs
 and articles from the truly incredible and talented 3D and Go programming communities.
 The code base has links to background information and future possibilities.
 
-Anything worthwhile in Vu can be attributed directly to this wealth of online support.
-Any problems in Vu are purely the responsibility of the author.
+Anything worthwhile in vu can be attributed directly to this wealth of online support.
+Any problems in vu are purely the responsibility of the author.
 
 ## Manual <a name="manual" />
 

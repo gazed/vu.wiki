@@ -53,7 +53,7 @@ objects correspond to screen positions in pixels and are relative to the
 bottom left corner of the screen.
 ```go
     banner = ui.AddPart().SetAt(100, 100, 0)
-    banner.MakeLabel("txt", font).Typeset("Overlay Text")
+    banner.MakeLabel("labeled", font).SetStr("Overlay Text")
 ```
 The above code places a string label at position `100,100`, the bottom
 left part of the display screen.

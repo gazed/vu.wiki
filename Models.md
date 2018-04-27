@@ -14,13 +14,13 @@ into the engine. `MakeModel` relies on convention in order to combine multiple
 assets into a renderable model.
 ```go
     floor := bb.scene.AddPart()                         // Create the Part.
-    floor.MakeModel("gouraud", "msh:floor", "mat:gray") // Associate a model.
-                      ^          ^   ^        ^   ^
-                      |          |   |        |   └ material asset file gray.mtl
-                      |          |   |        └ tag for material .MTL file.
-                      |          |   └ model asset file name floor.obj
-                      |          └ tag for static .OBJ file.
-                      └ shader files gouraud.vsh, grouraud.fsh from vu/shader.go
+    floor.MakeModel("phong", "msh:floor", "mat:gray") // Associate a model.
+                      ^        ^   ^        ^   ^
+                      |        |   |        |   └ material asset file gray.mtl
+                      |        |   |        └ tag for material .MTL file.
+                      |        |   └ model asset file name floor.obj
+                      |        └ tag for static .OBJ file.
+                      └ shader programs phongShaderV/F from vu/shader.go
 ```
 The most critical model asset, and first parameter is the name of the [Shader](Shaders).
 The remaining, variable number of parameters, specify, in no particular order,
@@ -32,13 +32,13 @@ A different shader often implies a different set of assets. It is your
 responsibility to match a shader with its required assets.
 ```go
     kb := kc.ui.AddPart().SetScale(900, 255, 0).SetAt(450, 185, 0)
-    kb.MakeModel("uv", "msh:icon", "tex:keyboard")
-                  ^      ^   ^       ^   ^
-                  |      |   |       |   └ texture image file name keyboard.png
-                  |      |   |       └ tag for texture .PNG file.
-                  |      |   └ model asset file name icon.obj
-                  |      └ tag for static .OBJ file.
-                  └ texture mapping shader uv.vsh, uv.fsh from vu/shader.go
+    kb.MakeModel("textured", "msh:icon", "tex:keyboard")
+                    ^          ^   ^       ^   ^
+                    |          |   |       |   └ texture image file name keyboard.png
+                    |          |   |       └ tag for texture .PNG file.
+                    |          |   └ model asset file name icon.obj
+                    |          └ tag for static .OBJ file.
+                    └ texture programs texturedShaderV/F from vu/shader.go
 ```
 In the above code the `uv` [texture mapping](Textures#uv) shader needs both the
 quad model `icon` and the corresponding `keyboard` image texture.

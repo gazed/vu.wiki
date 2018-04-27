@@ -38,8 +38,8 @@ Flow fields can more efficient than calculating individual paths for
 individual autonomouse agents. Flow fields needs to be regenerated when
 the goal position changes.
 
-The [Flow Field](Examples#ff) demonstrates multiple objects traversing a
-maze to reach a goal.
+The [Flow Field](Examples#ff) example demonstrates multiple objects traversing
+a maze to reach a goal.
 
 ## Ray Casting <a name="raycast" />
 
@@ -57,11 +57,11 @@ that is fixed in the center of a box or dome object. The box or dome object has
 textures on the inside that look like a sky or some other desired backdrop.
 
 ```go
-scene.AddSky().MakeModel("uv", "msh:dome", "tex:sky")
-        ^                 ^          ^           ^
-        |                 |          |           └ sky dome texture.
-        |                 |          └ sky dome model.
-        |                 └ standard texture shader.
+scene.AddSky().MakeModel("textured", "msh:dome", "tex:sky")
+        ^                   ^          ^           ^
+        |                   |          |           └ sky dome texture.
+        |                   |          └ sky dome model.
+        |                   └ standard texture shader.
         └ sky domes are drawn first using a special camera.
 ```
 A sky dome is added using the [`Ent.AddSky`](https://godoc.org/github.com/gazed/vu#Ent.AddSky)

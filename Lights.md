@@ -13,7 +13,7 @@ and orientation in the virtual world.
     sun.MakeLight().SetLightColor(0.8, 0.8, 0.8)
 ```
 
-Lighting effects require light aware shaders. See `gouraud` and `phong` shaders
+Lighting effects require light aware shaders. See `phong` and `normalMapped` shaders
 from [`vu/shader.go`](https://github.com/gazed/vu/blob/master/shader.go).
 See the [Lighting](Examples#lt) example.
 

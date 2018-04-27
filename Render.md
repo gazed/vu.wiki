@@ -37,7 +37,7 @@ render pass by a different camera and a different scene.
     ...
     scene1 := eng.AddScene()
     frame := scene1.AddPart()
-    model := frame.MakeModel("uv", "msh:flipboard")
+    model := frame.MakeModel("textured", "msh:flipboard")
     model.SetTex(scene0) // use texture rendered from scene0.
 ```
 
