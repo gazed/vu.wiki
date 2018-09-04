@@ -26,6 +26,7 @@ create and ship 3D Applications to the following stores:
 * The iOS App Store
 * The Mac App Store
 * The Windows 10 Store
+
 It is your responsibility to meet the technical and legal requirements
 as per the store specific documentation.
 
