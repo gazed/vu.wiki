@@ -52,7 +52,7 @@ combinations of shaders and 3D assets, produce different visual effects.
 ## Mesh <a name="mesh" />
 
 A [`Mesh`](https://godoc.org/github.com/gazed/vu#Ent.Mesh) holds the vertex data
-for a Model. Noramlly the Mesh data is loaded direclty from [Asset](Assets) files
+for a Model. Normally the Mesh data is loaded direclty from [Asset](Assets) files
 as part of `Ent.MakeModel`. However it is possible to generate Mesh data
 procedurally as in the case of the [Terrain Map](Examples#tm) example.
 ```go
