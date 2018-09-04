@@ -27,7 +27,7 @@ moving around in 2D levels with doors, walls, and other static elements that
 block the way. Pathing can be used to move autonomous agents towards individual
 goals and around any blocking elements.
 
-See the astar.go `Find` method in the [`vu/ai`](https://godoc.org/github.com/gazed/vu/ai)
+See the astar `Find` method in the [`vu/ai`](https://godoc.org/github.com/gazed/vu/ai)
 package.
 
 ### Flow Field <a name="flowfield" />
