@@ -20,7 +20,7 @@ Some benefits of being small are:
 
 ### Problem Domain <a name="problem" />
 
-There are (still) limited options for anyone wishing to create 3D games with Go.
+There are limited options for anyone wishing to create 3D games with Go.
 Vu was created to as a stop gap and ideally would be retired once another Engine 
 is available that meets the following goals: 
 * An engine based on a modern compiled language with a [spec](https://golang.org/ref/spec)
@@ -54,11 +54,10 @@ Any problems in vu are purely the responsibility of the author.
 
 ## Manual <a name="manual" />
 
-This wiki forms the manual for the vu engine. Its intent is to provide brief
-introductions and overviews to the main 3D programming subject matter areas.
-Based on your application needs and background experience, most 3D subject areas,
-like [Physics](Physics), or [Shaders](Shaders) are complex and require
-additional research and learning.
+This wiki provides an overview of the vu engine. The intent is that each project
+will add/extend the functionality needed for that particular application.
+Many 3D subject areas, like [Physics](Physics), or [Shaders](Shaders)
+are complex and will require additional research and learning.
 
 Overall the wiki pages attempt to be brief and provide links
 to engine examples as the starting point for further study. API details are

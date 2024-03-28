@@ -20,8 +20,8 @@ location of the viewer. There is one camera for each scene.
 
 A 3D scene groups 3D models with a 3D perspective camera. Cameras for 3D scenes
 are positioned and rotated independently from models. Achieving smooth
-and intuitive camera movement, often in response to user input, is one of your
-3D application programming challenges.
+and intuitive camera movement, often in response to user input, is the 
+responsibility of the application.
 
 3D cameras need a position and an orientation, ie: cameras are in a specific
 location facing a specific direction. By default a camera is at the origin

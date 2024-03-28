@@ -9,8 +9,8 @@ Model verticies are in local space, meaning relative to the center of the model.
 
 ## Loading <a name="loading" />
 
-[`Ent.MakeModel`](https://godoc.org/github.com/gazed/vu#Ent.MakeModel) is the
-main entity method for loading [Assets](Assets), like model vertex data,
+[`Entity.MakeModel`](https://godoc.org/github.com/gazed/vu#Entity.MakeModel) is the
+entity method for loading model [Assets](Assets), like model vertex data,
 into the engine. `MakeModel` relies on convention in order to combine multiple
 assets into a renderable model.
 ```go
@@ -19,7 +19,7 @@ assets into a renderable model.
     mh := scene.AddModel("shd:pbr0", "msh:monkey0", "mat:monkey0") // create model from assets
                             ^          ^              ^
                             |          |              └ material
-                            |          └ model 
+                            |          └ mesh vertices 
                             └ shader 
 ```
 Asset names are based on the file they were loaded from.

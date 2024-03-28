@@ -15,7 +15,7 @@ the [`Entity.AddLabel`](https://godoc.org/github.com/gazed/vu#Entity.AddLabel) m
 with a bitmapped font image and a text font layout file.
 For example:
 ```go
-    eng.ImportAssets("label.shd", "lucidiaSu18.fnt", "lucidiaSu18.png")
+    eng.ImportAssets("label.shd", "lucidiaSu18.fnt", "lucidiaSu18.png") // load assets
     scene2D := eng.AddScene(vu.Scene2D)
     name = scene2D.AddLabel("name", 0, "shd:label", "fnt:lucidiaSu18", "tex:color:lucidiaSu18")
                               ^              ^         ^                 ^
@@ -31,9 +31,9 @@ z position is always 0.
 
 Signed distance fields help to display 3D strings, like lettering on walls.
 Signed distance fields is a [Shader](Shaders) based algorithm combined with
-specially generated font bit-mapped [Texture Atlas](Textures#atlas).
-SDF mitigates the effects of pixelization when 3D fonts are viewed close-up.
+specially generated font bit-mapped [Texture Atlas](Textures#atlas).  SDF
+mitigates the effects of pixelization when 3D fonts are viewed close-up.
 
 Dealing with SDF strings instead of regular strings means:
 * Using a a SDF aware shader.
-* Creating and using corresponding SDF bitmapped font images.
+* Creating and using corresponding SDF bitmapped font texture atlases.

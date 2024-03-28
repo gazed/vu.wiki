@@ -7,10 +7,10 @@ A single listener, representing the user, is set at a virtual location and
 will hear more or less of a sound depending on the distance of the listener
 to where the sound occured.
 
-Audio is recorded and stored in a digital format. The vu engine recognizes
+Audio is recorded and stored in a digital format. The vu engine can load
 the [WAV](https://en.wikipedia.org/wiki/WAV) format.
 The engine is responsible for loading audio files and presenting them
-to an audio device hardware.
+to the audio device hardware.
 
 Sounds are added directly to the engine
 using [`Engine.AddSound`](https://godoc.org/github.com/gazed/vu#Engine).
@@ -21,7 +21,7 @@ position and orientation in virtual space.
 var collideSound uint32
     ...
     eng.ImportAssets("collide.wav")        // load asset from disk
-    collideSound = eng.AddSound("collide") // from collide.wav asset.
+    collideSound = eng.AddSound("collide") // add collide sound asset.
     ...
     player.PlaySound(collideSound)
 ```

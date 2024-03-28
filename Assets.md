@@ -13,6 +13,7 @@ For example, common assets needed by a 3D program are:
 * Models. Created using [Blender](https://www.blender.org)
 * Bitmap fonts. Created with [BMTool](https://github.com/topics/bitmap-font-generator)
 * Audio. Created with [Audacity](http://www.audacityteam.org)
+* Shaders. GLSL shader programs. 
 
 Additionally there are many different file formats for each type of asset as
 can be seen from the open source asset import library [assimp](http://assimp.sourceforge.net).
@@ -27,7 +28,7 @@ with subdirectories as follows:
                   └ fonts   :: Font map data. 
                   └ images  :: Image assets (eg: .png files).
                   └ models  :: Model data (eg: binary GLTF (GLB) files). 
-                  └ shaders :: Shader programs.
+                  └ shaders :: Shader programs and shader configuration files.
 ```
 
 By default the supported file extensions are mapped to a given asset folder
@@ -51,37 +52,6 @@ Shaders are programs that run on the graphics card (GPU).
 The GPU is separate from the CPU that the Go code runs on.
 See the [Shaders](Shaders) section for more details.
 
-Shader assets are comprised of program code for each pipeline stage. For example:
-* `name.vert`  # Vertex shader code. A program that runs for each models vertex.
-* `name.frag`  # Fragment shader code. A program that runs for each screen pixel.
-
-Shader code must be compiled into SPIR-V byte code `*.spv` files using a
-shader compile tool like `glslc`.
-* `glslc name.vert -o name.vert.spv`
-* `glslc name.frag -o name.frag.spv`
-
-The Shader code must also be described by a yaml shader configuration file `name.shd`
-which tells the engine about the shaders attributes, uniforms, and data types.
-The names and order of the attributes and uniforms must match the shader code.
-The configuration file is unique to the vu engine, eg: 
-```yaml
-# tex3D is a shader uses a texture for model color.
-name: tex3D
-pass: 3D
-stages: [ vert, frag ]
-attrs:
-    - { name: position, data: vec3, scope: vertex }
-    - { name: texcoord, data: vec2, scope: vertex }
-uniforms:
-    - { name: proj,  data: mat4,    scope: scene    }
-    - { name: view,  data: mat4,    scope: scene    }
-    - { name: color, data: sampler, scope: material }
-    - { name: model, data: mat4,    scope: model    }
-```
-
-The supported shader attributes and uniforms can be seen in `vu/load/shd.go` and
-can be modified or extended by updating the public data mapping files.
-
 ## Models <a name="models" />
 
 Models are loaded from binary GLTF (GLB) files. These files contain
@@ -90,7 +60,7 @@ as model textures, materials, and animations.
 
 ### Materials <a name="materials" />
 
-Vu supports GLTF and GLTF uses Physical Based Render (PBR) materials.
+Vu supports GLTF, which uses Physical Based Render (PBR) materials.
 This means Vu models are rendered with PBR capable shaders.
 
 ### Animated Models <a name="animated" />
@@ -113,7 +83,7 @@ See the [Textures](Textures) section for more details.
 
 ## Fonts <a name="fonts" />
 
-Displaying [String](Strings) based text in 2D or 3D can be done with bitmapped fonts.
+Displaying text [Labels](Labels) in 2D or 3D can be done with bitmapped fonts.
 Part of what an engine does is take the text you want displayed and turn it into
 a displayable image. This means taking a bitmapped image for each character in
 a string and displaying them side by side. It does this using information from 2
