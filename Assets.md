@@ -6,46 +6,44 @@
 1. [Fonts](#fonts)
 1. [Audio](#audio)
 
-Assets are elements of a 3D program that are mainly created using 3rd party
-standalone tools. For example, common assets needed by a 3D program are:
+Assets are parts of 3D models created using 3rd party standalone tools.
+For example, common assets needed by a 3D program are:
 
-* Images. Created using [Gimp](https://www.gimp.org)
+* Images. Created using [Krita](https://krita.org)
 * Models. Created using [Blender](https://www.blender.org)
-* Bitmap fonts. Created with [BmFont](http://www.angelcode.com/products/bmfont)
+* Bitmap fonts. Created with [BMTool](https://github.com/topics/bitmap-font-generator)
 * Audio. Created with [Audacity](http://www.audacityteam.org)
 
 Additionally there are many different file formats for each type of asset as
 can be seen from the open source asset import library [assimp](http://assimp.sourceforge.net).
 Currently the vu engine implments a subset of the possible asset file formats.
 
-By default the vu engine looks for assets as files on disk. By convention
-asset files are grouped as follows:
+By default the vu engine looks for assets in a top level assets folder 
+with subdirectories as follows:
 ```
-   $HOME/go/src/(project)  :: Go code (eg: *.go files).
-                  └ audio  :: Audio assets (eg: .wav files).
-                  └ images :: Image assets (eg: .png files).
-                  └ models :: Vertex, Material, and Animations (eg: .obj, .mtl .iqm files).
-                  └ source :: Text file assets (eg: .vsf, .fsh shader files).
+ .../(vu-project)/assets    :: Go code (eg: *.go files).
+                  └ audio   :: Audio assets (eg: .wav files).
+                  └ data    :: Data files (eg: yaml or json). 
+                  └ fonts   :: Font map data. 
+                  └ images  :: Image assets (eg: .png files).
+                  └ models  :: Model data (eg: binary GLTF (GLB) files). 
+                  └ shaders :: Shader programs.
 ```
 
-Finding assets is handled by `vu/load/locator.go`. It has a map of files extension
-types and the default subdirectory.
+By default the supported file extensions are mapped to a given asset folder
+in `load\load.go`. 
 ```go
-    l.dirs = map[string]string{ // default directories for file locations.
-        "OBJ":  "models",
-        "IQM":  "models",
-        "MTL":  "models",
-        "WAV":  "audio",
-        "TXT":  "source",
-        "VSH":  "source",
-        "FSH":  "source",
-        "FNT":  "source",
-        "JSON": "source",
-        "PNG":  "images",
-    }
+   var assetDirs = map[string]string{
+       ".spv":  "assets/shaders", // spir-v compiled shader byte files
+       ".shd":  "assets/shaders", // yaml shader configuration files.
+       ".png":  "assets/images",  // png images, often textures.
+       ".glb":  "assets/models",  // glb scenes, meshes, materials, animations, textures,...
+       ".fnt":  "assets/fonts",   // glyph files exspect corresponding image.
+       ".wav":  "assets/audio",   // sound data.
+       ".yaml": "assets/data",    // data files
+   }
 ```
-These mappings can be over-ridden using the `Dir` method on the asset
-[Locator](https://godoc.org/github.com/gazed/vu/load#Locator) interface.
+These can be added to or changed using `load:SetAssetDir(ext, dir string)`
 
 ## Shaders <a name="shaders" />
 
@@ -53,72 +51,47 @@ Shaders are programs that run on the graphics card (GPU).
 The GPU is separate from the CPU that the Go code runs on.
 See the [Shaders](Shaders) section for more details.
 
-Shader assets are comprised of 2 different text files:
-* `source/name.vsh`  # Vertex shader code. A program that runs for each models vertex.
-* `source/name.fsh`  # Fragment shader code. A program that runs for each screen pixel.
+Shader assets are comprised of program code for each pipeline stage. For example:
+* `name.vert`  # Vertex shader code. A program that runs for each models vertex.
+* `name.frag`  # Fragment shader code. A program that runs for each screen pixel.
 
-The vu engine provides some [built in shaders](https://github.com/gazed/vu/blob/master/shader.go).
-These can be overridden by placing `shader_name.fsh, shader_name.vsh` files
-in the projects `source` directory.
+Shader code must be compiled into SPIR-V byte code `*.spv` files using a
+shader compile tool like `glslc`.
+* `glslc name.vert -o name.vert.spv`
+* `glslc name.frag -o name.frag.spv`
 
-Currently the vu engine supports [glsl](https://en.wikipedia.org/wiki/OpenGL_Shading_Language)
-shader programs for [OpenGL](https://www.opengl.org).
+The Shader code must also be described by a yaml shader configuration file `name.shd`
+which tells the engine about the shaders attributes, uniforms, and data types.
+The names and order of the attributes and uniforms must match the shader code.
+The configuration file is unique to the vu engine, eg: 
+```yaml
+# tex3D is a shader uses a texture for model color.
+name: tex3D
+pass: 3D
+stages: [ vert, frag ]
+attrs:
+    - { name: position, data: vec3, scope: vertex }
+    - { name: texcoord, data: vec2, scope: vertex }
+uniforms:
+    - { name: proj,  data: mat4,    scope: scene    }
+    - { name: view,  data: mat4,    scope: scene    }
+    - { name: color, data: sampler, scope: material }
+    - { name: model, data: mat4,    scope: model    }
+```
+
+The supported shader attributes and uniforms can be seen in `vu/load/shd.go` and
+can be modified or extended by updating the public data mapping files.
 
 ## Models <a name="models" />
 
-Models use a set of verticies to describe a shape. A vertex is a point in space.
-Three different verticies form a triangle. A complex model is formed from many
-triangles. The `OBJ` cube model below uses 8 `v` verticies  which are used to
-create 12 `f` faces (triangles). Each the cubes 6 sides is made up of 2 triangles.
-```
-o cube
-v  0.5 -0.5 -0.5
-v  0.5 -0.5  0.5
-v -0.5 -0.5  0.5
-v -0.5 -0.5 -0.5
-v  0.5  0.5 -0.5
-v  0.5  0.5  0.5
-v -0.5  0.5  0.5
-v -0.5  0.5 -0.5
-vt 0.0 0.0
-vt 1.0 0.0
-vt 0.0 1.0
-vt 1.0 1.0
-vn  0.0 -1.0  0.0
-vn  0.0  1.0  0.0
-vn  1.0  0.0  0.0
-vn  0.0  0.0  1.0
-vn -1.0  0.0  0.0
-vn  0.0  0.0 -1.0
-s off
-f 1/4/1 2/2/1 3/1/1
-f 1/4/1 3/1/1 4/3/1
-f 5/1/2 8/3/2 7/4/2
-f 5/1/2 7/4/2 6/2/2
-f 1/2/3 5/4/3 6/3/3
-f 1/2/3 6/3/3 2/1/3
-f 2/2/4 6/4/4 7/3/4
-f 2/2/4 7/3/4 3/1/4
-f 3/2/5 7/4/5 8/3/5
-f 3/2/5 8/3/5 4/1/5
-f 5/3/6 1/1/6 4/2/6
-f 5/3/6 4/2/6 8/4/6
-```
-Models often specify other data like normals or texture mapping information,
-generally per face or vertex. More OBJ details are available in
-the [OBJ specification](http://www.martinreddy.net/gfx/3d/OBJ.spec)
-The vu engine implements the portion of the `.OBJ` specification for
-models that use triangles.
-
-Models can be created and exported as .OBJ files from 3rd party programs
-like [Blender](https://www.blender.org).
-See the [Models](Models) section for more details.
+Models are loaded from binary GLTF (GLB) files. These files contain
+model vertex attributes like vertex position and vertex normal, as well
+as model textures, materials, and animations.
 
 ### Materials <a name="materials" />
 
-Materials specify color and attributes that affect how a model is rendered.
-The vu engine supports the `.MTL` file format which is closely related to
-the `.OBJ` file format.
+Vu supports GLTF and GLTF uses Physical Based Render (PBR) materials.
+This means Vu models are rendered with PBR capable shaders.
 
 ### Animated Models <a name="animated" />
 
@@ -127,12 +100,7 @@ to alter the vertex positions over time. Animation data can be comprised of mult
 animations and it is the reponsibility of the code to play the right animation
 in response to user input.
 
-The vu engine currently supports [`.IQM`](http://sauerbraten.org/iqm/) animated
-model files. IQM is a binary format and describes the model verticies in addition
-to the animation data. There is an IQM plugin available to export animated models
-from [Blender](https://www.blender.org).
-
-See the [Animated Models](Animations#bones) section for more details.
+FUTURE: load GLTF animation information.
 
 ## Textures <a name="textures" />
 
@@ -154,9 +122,7 @@ different asset files:
 * `source/font_name.fnt` : display information for each character in a font atlas.
 * `images/font_name.png` : the font atlas with bit images of each character.
 
-The vu engine currently supports [BmFont](http://www.angelcode.com/products/bmfont)
-`.fnt` geneated asset files.
-See the [Strings](Strings) section for more details.
+See the [Labels](Labels) section for more details.
 
 ## Audio <a name="images" />
 

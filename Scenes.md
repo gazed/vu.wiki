@@ -1,15 +1,14 @@
 1. [Camera](#camera)
 1. [3D Scenes](#3D)
 1. [2D Scenes](#2D)
+1. [Lights](#lights)
 
-Scenes organize 3D application objects for [Rendering](Render) by grouping a
-collection of [Parts](Parts) and associated [Models](Models) with a camera.
+Scenes organize 3D application objects for rendering by grouping 
+[Models](Models) with a camera.
 ```go
-   scene3D = eng.AddScene()         // Perspective projection.
-   scene2D = eng.AddScene().SetUI() // Orthographic projection.
+    scene3D := eng.AddScene(vu.Scene3D) // Perspective projection.
+    scene2D := eng.AddScene(vu.Scene2D) // Orthographic projection.
 ```
-The vu engine renders, roughly once per display refresh, using the scenes camera
-and iterating over all the Part and Models in the scene.
 
 ## Camera  <a name='Camera'/>
 
@@ -20,15 +19,10 @@ location of the viewer. There is one camera for each scene.
 ## 3D Scenes  <a name='3D'/>
 
 A 3D scene groups 3D models with a 3D perspective camera. Cameras for 3D scenes
-are positioned and rotated independently from [Parts](Parts). Achieving smooth
+are positioned and rotated independently from models. Achieving smooth
 and intuitive camera movement, often in response to user input, is one of your
-3D application programming challenges. Note that rotating a camera around a
-scene of 3D models is equivalent to rotating the entire scene in the opposite
-direction.
-```go
-    scene := eng.AddScene()   // Scenes are 3D by default.
-    scene.Cam().SetClip(0.1, 100).SetFov(60).SetAt(0, 10, 25)
-```
+3D application programming challenges.
+
 3D cameras need a position and an orientation, ie: cameras are in a specific
 location facing a specific direction. By default a camera is at the origin
 (0,0,0) looking down the -Z axis.
@@ -43,17 +37,15 @@ spot, but appears to move. Camera rotations are handled in a similar manner.
 A 2D scene groups 2D or 3D models with an orthographic camera.
 A 2D scene does not have depth. A common use for a 2D scene is to overlay
 information on top of a 3D scene.
-```go
-    ui := eng.AddScene().SetUI() // SetUI says this is a 2D scene.
-    ui.Cam().SetClip(0, 10)      // 2D scenes only need clip information.
-```
 
 Note that 2D cameras are not positioned. The X and Y values used to position
 objects correspond to screen positions in pixels and are relative to the
-bottom left corner of the screen.
-```go
-    banner = ui.AddPart().SetAt(100, 100, 0)
-    banner.MakeLabel("labeled", font).SetStr("Overlay Text")
-```
-The above code places a string label at position `100,100`, the bottom
-left part of the display screen.
+top left corner of the screen.
+
+## Lights <a name='lights'/>
+
+Lights are added to a scene and work with shaders that support lighting.
+Lights are positioned and oriented in 3D space. Lights and combined with
+other properties like color and intensity. Light information is passed to
+[Shaders](Shaders) where it is combined with a [Models](Models) color
+information to create the final output color for a pixel.

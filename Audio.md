@@ -13,25 +13,26 @@ The engine is responsible for loading audio files and presenting them
 to an audio device hardware.
 
 Sounds are added directly to the engine
-using [`Eng.AddSound`](https://godoc.org/github.com/gazed/vu#Eng).
+using [`Engine.AddSound`](https://godoc.org/github.com/gazed/vu#Engine).
 The 3D application is reponsible for loading the sound asset and
 telling the engine where to play the sound on an entity that has a
 position and orientation in virtual space.
 ```go
 var collideSound uint32
     ...
+    eng.ImportAssets("collide.wav")        // load asset from disk
     collideSound = eng.AddSound("collide") // from collide.wav asset.
     ...
     player.PlaySound(collideSound)
 ```
-See [`Ent.PlaySound`](https://godoc.org/github.com/gazed/vu#Ent.PlaySound).
+See [`Entity.PlaySound`](https://godoc.org/github.com/gazed/vu#Entity.PlaySound).
 
 The 3D application must also place the sound listener at a specific location
-by assigning the listener to a specific [Part](Parts).
+by assigning the listener to a specific listener.
 ```go
    player.SetListener()
 ```
-See [`Ent.SetListener`](https://godoc.org/github.com/gazed/vu#Ent.SetListener).
+See [`Entity.SetListener`](https://godoc.org/github.com/gazed/vu#Entity.SetListener).
 
 Sounds are played on device specific audio hardware. Specificaly sounds are
 played to a device layer API which then does the hard work of playing the sound
