@@ -1,4 +1,4 @@
-[[images/vuicon.png]]
+<img align="right" width="512" height="512" src="./images/vuicon.png">
 
 1. [Vu](#intro)
    * [Problem Domain](#problem)
