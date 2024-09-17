@@ -25,7 +25,7 @@ with subdirectories as follows:
  .../(vu-project)/assets    :: Go code (eg: *.go files).
                   └ audio   :: Audio assets (eg: .wav files).
                   └ data    :: Data files (eg: yaml or json). 
-                  └ fonts   :: Font map data. 
+                  └ fonts   :: Font files. 
                   └ images  :: Image assets (eg: .png files).
                   └ models  :: Model data (eg: binary GLTF (GLB) files). 
                   └ shaders :: Shader programs and shader configuration files.
@@ -39,7 +39,7 @@ in `load\load.go`.
        ".shd":  "assets/shaders", // yaml shader configuration files.
        ".png":  "assets/images",  // png images, often textures.
        ".glb":  "assets/models",  // glb scenes, meshes, materials, animations, textures,...
-       ".fnt":  "assets/fonts",   // glyph files exspect corresponding image.
+       ".ttf":  "assets/fonts",   // true type font files.
        ".wav":  "assets/audio",   // sound data.
        ".yaml": "assets/data",    // data files
    }
@@ -84,13 +84,10 @@ See the [Textures](Textures) section for more details.
 ## Fonts <a name="fonts" />
 
 Displaying text [Labels](Labels) in 2D or 3D can be done with bitmapped fonts.
+Fonts are generated from font true type (ttf) files at a given pixel size.
 Part of what an engine does is take the text you want displayed and turn it into
 a displayable image. This means taking a bitmapped image for each character in
-a string and displaying them side by side. It does this using information from 2
-different asset files:
-
-* `source/font_name.fnt` : display information for each character in a font atlas.
-* `images/font_name.png` : the font atlas with bit images of each character.
+a string and displaying them side by side.
 
 See the [Labels](Labels) section for more details.
 

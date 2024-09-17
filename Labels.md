@@ -9,15 +9,20 @@ by generating a displayable image from string characters.
 
 ## Labels <a name='labels' />
 
-Labels are created in the vu engine using
+Labels are created in the vu engine using font TTF files and
 the [`Entity.AddLabel`](https://godoc.org/github.com/gazed/vu#Entity.AddLabel) method.
 `AddLabel` is a helper method that associates a normal string shader
 with a bitmapped font image and a text font layout file.
 For example:
 ```go
-    eng.ImportAssets("label.shd", "lucidiaSu18.fnt", "lucidiaSu18.png") // load assets
+    // load the font shader and font TTF file, indicating the font size.
+    eng.ImportAssets("label.shd", "20:lucon.ttf")
+    // "fnt:lucon20"       - font mapping asset generated from 20:lucon.ttf
+    // "tex:color:lucon20" - texture atlas asset generated from 20:lucon.ttf
+
+    // create the model
     scene2D := eng.AddScene(vu.Scene2D)
-    name = scene2D.AddLabel("name", 0, "shd:label", "fnt:lucidiaSu18", "tex:color:lucidiaSu18")
+    name = scene2D.AddLabel("name", 0, "shd:label", "fnt:lucon20", "tex:color:lucon20")
                               ^              ^         ^                 ^
                               |               |        |                 └ font texture atlas. 
                               |               |        └ bitmap font file. 
@@ -37,3 +42,5 @@ mitigates the effects of pixelization when 3D fonts are viewed close-up.
 Dealing with SDF strings instead of regular strings means:
 * Using a a SDF aware shader.
 * Creating and using corresponding SDF bitmapped font texture atlases.
+
+FUTURE: have vu generate SDF fonts from true type font files.

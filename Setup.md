@@ -24,6 +24,8 @@ from [https://openal-soft.org/openal-binaries](https://openal-soft.org/openal-bi
 
 ### Vu <a name="vu" />
 
+Compile shaders by running `go generate` in `vu/assets/shaders`.
+
 Run the `vu/engine` examples to test that the installation is working.
 ```bash
    cd parent-directory-of-vu-clone/vu/eg

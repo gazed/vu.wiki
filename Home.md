@@ -54,10 +54,10 @@ Any problems in vu are purely the responsibility of the author.
 
 ## Manual <a name="manual" />
 
-This wiki provides an overview of the vu engine. The intent is that each project
-will add/extend the functionality needed for that particular application.
+This wiki provides an overview of the vu engine. The intent is that project
+using vu will add/extend the functionality needed for that particular application.
 Many 3D subject areas, like [Physics](Physics), or [Shaders](Shaders)
-are complex and will require additional research and learning.
+are complex and can encompass a lifetime of research and learning.
 
 Overall the wiki pages attempt to be brief and provide links
 to engine examples as the starting point for further study. API details are
