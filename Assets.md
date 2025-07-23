@@ -11,7 +11,6 @@ For example, common assets needed by a 3D program are:
 
 * Images. Created using [Krita](https://krita.org)
 * Models. Created using [Blender](https://www.blender.org)
-* Bitmap fonts. Created with [BMTool](https://github.com/topics/bitmap-font-generator)
 * Audio. Created with [Audacity](http://www.audacityteam.org)
 * Shaders. GLSL shader programs. 
 
